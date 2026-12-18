@@ -92,7 +92,7 @@
       background-color: var(--bg-base);
       color: var(--text-main);
       font-family: var(--font-sans);
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background-color 0.45s ease, color 0.45s ease;
     }
 
@@ -100,7 +100,7 @@
       background-color: var(--bg-base);
       color: var(--text-main);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       position: relative;
       line-height: 1.65;
       transition: background-color 0.45s ease, color 0.45s ease;
@@ -600,33 +600,36 @@
       transform: translateY(-3px);
     }
 
-    /* Spatial Spotlight Effect on Cards */
+    /* Spatial Spotlight Effect on Cards (3D Glass & Specular Bevel) */
     .spotlight-card {
       position: relative;
       background: var(--bg-card);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
       border: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-strong);
       border-radius: 24px;
-      box-shadow: var(--shadow-ambient);
-      transition: transform 0.35s var(--ease-out-expo), border-color 0.35s ease, background-color 0.35s ease;
+      box-shadow: var(--shadow-ambient), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.28s var(--ease-out-expo), border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
       overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     .spotlight-card::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(500px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 210, 255, 0.1), transparent 40%);
+      background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 210, 255, 0.14), transparent 45%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
 
     .spotlight-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(0, 210, 255, 0.42);
       background: var(--bg-card-hover);
-      transform: translateY(-6px);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45), 0 0 32px rgba(0, 210, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
 
     .spotlight-card:hover::after {
@@ -1703,7 +1706,7 @@
       }
 
       .hero-title {
-        font-size: clamp(2.15rem, 9vw, 3rem);
+        font-size: clamp(1.95rem, 8vw, 2.75rem);
       }
 
       .hero-actions {
@@ -1850,7 +1853,7 @@
         <li><a href="#home" class="nav-link active" data-cursor="HOME">Home</a></li>
         <li><a href="#about" class="nav-link" data-cursor="ABOUT">About</a></li>
         <li><a href="#services" class="nav-link" data-cursor="SERVICES">Services</a></li>
-        <li><a href="#portfolio" class="nav-link" data-cursor="PROJECTS">Projects (11)</a></li>
+        <li><a href="#portfolio" class="nav-link" data-cursor="PROJECTS">Projects (12)</a></li>
         <li><a href="#testimonials" class="nav-link" data-cursor="REVIEWS">Reviews (20)</a></li>
         <li><a href="#team" class="nav-link" data-cursor="TEAM">Team</a></li>
         <li><a href="#faq" class="nav-link" data-cursor="FAQ">FAQ</a></li>
@@ -1890,7 +1893,7 @@
     </a>
     <a href="#portfolio" class="dock-btn">
       <i class="fas fa-briefcase"></i>
-      <span>Work (11)</span>
+      <span>Work (12)</span>
     </a>
     <a href="#team" class="dock-btn">
       <i class="fas fa-users"></i>
@@ -1924,7 +1927,7 @@
               <i class="fab fa-whatsapp"></i>
             </a>
             <a href="#portfolio" class="btn-premium btn-secondary" data-cursor="CASE_STUDIES">
-              <span>Explore 11 Case Studies</span>
+              <span>Explore 12 Case Studies</span>
               <i class="fas fa-arrow-down"></i>
             </a>
           </div>
@@ -2142,9 +2145,9 @@
       </div>
 
       <div class="portfolio-filters reveal-on-scroll">
-        <button class="filter-btn active" data-filter="all">All Solutions (11)</button>
+        <button class="filter-btn active" data-filter="all">All Solutions (12)</button>
         <button class="filter-btn" data-filter="software">Custom Software &amp; POS (5)</button>
-        <button class="filter-btn" data-filter="web">Web &amp; Mobile Apps (4)</button>
+        <button class="filter-btn" data-filter="web">Web &amp; Mobile Apps (5)</button>
         <button class="filter-btn" data-filter="graphics">Creative Design (2)</button>
       </div>
 
@@ -2257,6 +2260,24 @@
               <span class="portfolio-tag">Kotlin</span>
               <span class="portfolio-tag">Firebase DB</span>
               <span class="portfolio-tag">Live Sync</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5b: Find My Phone Anti-Theft Suite -->
+        <div class="spotlight-card portfolio-card" data-category="web" data-live-url="https://asadirfan970.github.io/FindMyPhoneWebsite/" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
+          <div class="portfolio-img-box">
+            <div class="portfolio-placeholder-icon" style="color:var(--emerald);"><i class="fas fa-shield-halved"></i></div>
+            <span class="portfolio-meta">Android Security App</span>
+            <div class="project-budget-badge">v2.0 Live Product</div>
+          </div>
+          <div class="portfolio-info">
+            <h4>Find My Phone — Anti-Theft &amp; GPS Recovery</h4>
+            <p>120Hz Jetpack Compose Android security suite featuring all-app keyword alarms (DND auto-off), parallel GPS + Dual-SIM SMS recovery, and Lock Screen Control Panel &amp; Power Menu Guard.</p>
+            <div class="portfolio-tag-list">
+              <span class="portfolio-tag">Kotlin 120Hz</span>
+              <span class="portfolio-tag">Accessibility Guard</span>
+              <span class="portfolio-tag">Dual-SIM SMS</span>
             </div>
           </div>
         </div>
@@ -2723,9 +2744,14 @@
       <div id="caseModalBudget" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent); font-weight:700; margin-bottom:1rem;">Budget</div>
       <p id="caseModalDesc" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1.5rem;"></p>
       <div id="caseModalTags" class="portfolio-tag-list" style="margin-bottom:1.5rem;"></div>
-      <a href="#" id="caseModalWaBtn" target="_blank" rel="noopener" class="btn-premium btn-primary" style="width:100%;">
-        <i class="fab fa-whatsapp"></i> Request a Similar Solution on WhatsApp
-      </a>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+        <a href="#" id="caseModalLiveBtn" target="_blank" rel="noopener" class="btn-premium btn-secondary" style="flex:1; display:none;">
+          <i class="fas fa-arrow-up-right-from-square"></i> Visit Live Website &amp; APK
+        </a>
+        <a href="#" id="caseModalWaBtn" target="_blank" rel="noopener" class="btn-premium btn-primary" style="flex:1;">
+          <i class="fab fa-whatsapp"></i> Request a Similar Solution on WhatsApp
+        </a>
+      </div>
     </div>
   </div>
 
@@ -2737,7 +2763,7 @@
        1. LIGHT / DARK MODE SWITCHER & BRAND ACCENT PALETTES
        ========================================================================== */
     let currentThemeMode = 'dark';
-    let threePrimaryMat, threeSecondaryMat;
+    let threePrimaryMat, threeSecondaryMat, threeCrystalMat;
 
     function toggleColorScheme() {
       const htmlEl = document.documentElement;
@@ -2750,11 +2776,13 @@
       if (currentThemeMode === 'light') {
         iconEl.className = 'fas fa-moon';
         labelEl.textContent = 'Dark';
-        if (threePrimaryMat) threePrimaryMat.opacity = 0.25;
+        if (threePrimaryMat) threePrimaryMat.opacity = 0.28;
+        if (threeCrystalMat) threeCrystalMat.opacity = 0.42;
       } else {
         iconEl.className = 'fas fa-sun';
         labelEl.textContent = 'Light';
-        if (threePrimaryMat) threePrimaryMat.opacity = 0.48;
+        if (threePrimaryMat) threePrimaryMat.opacity = 0.56;
+        if (threeCrystalMat) threeCrystalMat.opacity = 0.72;
       }
     }
 
@@ -2767,6 +2795,7 @@
       if (threePrimaryMat && threeSecondaryMat) {
         threePrimaryMat.color.set(p);
         threeSecondaryMat.color.set(s);
+        if (threeCrystalMat) threeCrystalMat.color.set(p);
       }
     }
 
@@ -3206,6 +3235,14 @@
 
       const msg = encodeURIComponent(`Hello MetaBiz! I inspected your "${title}" (${budget}) case study and would like to discuss a similar project.`);
       document.getElementById('caseModalWaBtn').href = `https://wa.me/923226527520?text=${msg}`;
+      const liveBtn = document.getElementById('caseModalLiveBtn');
+      const liveUrl = cardEl.getAttribute('data-live-url');
+      if (liveBtn && liveUrl) {
+        liveBtn.href = liveUrl;
+        liveBtn.style.display = 'inline-flex';
+      } else if (liveBtn) {
+        liveBtn.style.display = 'none';
+      }
       document.getElementById('caseModal').classList.add('open');
     }
 
@@ -3274,46 +3311,103 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-      const pLight1 = new THREE.PointLight(0x00d2ff, 2.5, 100);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      const hemi = new THREE.HemisphereLight(0x00d2ff, 0x7928ca, 0.9);
+      scene.add(hemi);
+
+      const pLight1 = new THREE.PointLight(0x00d2ff, 3.4, 120);
       pLight1.position.set(18, 14, 15);
       scene.add(pLight1);
 
-      const pLight2 = new THREE.PointLight(0xff2a85, 2.5, 100);
+      const pLight2 = new THREE.PointLight(0xff2a85, 3.1, 120);
       pLight2.position.set(-18, -14, 12);
       scene.add(pLight2);
+
+      const rimDir = new THREE.DirectionalLight(0xffffff, 1.2);
+      rimDir.position.set(-8, 14, 10);
+      scene.add(rimDir);
+
+      // Multi-Material 3D Sculpture: Translucent Crystal TorusKnot + Brushed Metal Wireframe + Glossy Alloy Halos
+      threeCrystalMat = new THREE.MeshPhysicalMaterial({
+        color: 0x00d2ff,
+        emissive: 0x1e1b4b,
+        emissiveIntensity: 0.35,
+        metalness: 0.25,
+        roughness: 0.08,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        transparent: true,
+        opacity: 0.72
+      });
 
       threePrimaryMat = new THREE.MeshStandardMaterial({
         color: 0x00d2ff,
         wireframe: true,
         transparent: true,
-        opacity: 0.48,
-        roughness: 0.2,
-        metalness: 0.85
+        opacity: 0.56,
+        roughness: 0.14,
+        metalness: 0.92
       });
 
-      threeSecondaryMat = new THREE.MeshStandardMaterial({
+      threeSecondaryMat = new THREE.MeshPhysicalMaterial({
         color: 0x7928ca,
-        wireframe: true,
+        emissive: 0x3b0764,
+        emissiveIntensity: 0.35,
+        metalness: 0.9,
+        roughness: 0.15,
+        clearcoat: 0.9,
         transparent: true,
-        opacity: 0.28
+        opacity: 0.65
       });
 
       const sculptureGroup = new THREE.Group();
       scene.add(sculptureGroup);
 
-      // Sculptural Torus Knot
-      const knotGeo = new THREE.TorusKnotGeometry(4.6, 1.25, 120, 18);
-      const knotMesh = new THREE.Mesh(knotGeo, threePrimaryMat);
-      knotMesh.position.set(10, 2, -5);
-      sculptureGroup.add(knotMesh);
+      // 1. Solid Crystal TorusKnot Core
+      const knotGeo = new THREE.TorusKnotGeometry(4.5, 1.2, 130, 22);
+      const crystalKnot = new THREE.Mesh(knotGeo, threeCrystalMat);
+      crystalKnot.position.set(10, 2, -5);
+      sculptureGroup.add(crystalKnot);
 
-      // Outer Gyroscopic Halo
-      const haloGeo = new THREE.TorusGeometry(8.8, 0.12, 16, 100);
+      // 2. Precision Metallic Wireframe Cage hugging the Crystal Knot
+      const wireKnot = new THREE.Mesh(knotGeo, threePrimaryMat);
+      wireKnot.position.set(10, 2, -5);
+      wireKnot.scale.setScalar(1.015);
+      sculptureGroup.add(wireKnot);
+
+      // 3. Dual Concentric Gyroscopic Alloy Halos
+      const haloGeo = new THREE.TorusGeometry(8.8, 0.14, 24, 110);
       const haloMesh = new THREE.Mesh(haloGeo, threeSecondaryMat);
       haloMesh.position.set(10, 2, -5);
       haloMesh.rotation.x = Math.PI / 2.4;
       sculptureGroup.add(haloMesh);
+
+      const halo2 = new THREE.Mesh(new THREE.TorusGeometry(10.6, 0.08, 18, 110), threePrimaryMat);
+      halo2.position.set(10, 2, -5);
+      halo2.rotation.y = Math.PI / 3.2;
+      sculptureGroup.add(halo2);
+
+      // 4. Orbiting Crystal Satellites & Cosmic Dust
+      const satGeo = new THREE.OctahedronGeometry(0.65, 0);
+      const satellites = [];
+      for (let i = 0; i < 6; i++) {
+        const sat = new THREE.Mesh(satGeo, i % 2 === 0 ? threeCrystalMat : threeSecondaryMat);
+        const angle = (Math.PI * 2 * i) / 6;
+        sat.position.set(10 + Math.cos(angle) * 9.5, 2 + Math.sin(angle) * 5, -5);
+        sculptureGroup.add(sat);
+        satellites.push({ mesh: sat, baseAngle: angle });
+      }
+
+      const dustCount = 340;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount * 3; i++) {
+        dustPos[i] = (Math.random() - 0.5) * 65;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+      const dustMat = new THREE.PointsMaterial({ size: 0.14, color: 0x00d2ff, transparent: true, opacity: 0.45 });
+      const dustCloud = new THREE.Points(dustGeo, dustMat);
+      scene.add(dustCloud);
 
       window.addEventListener('mousemove', e => {
         target3DX = (e.clientX / window.innerWidth - 0.5) * 4;
@@ -3325,11 +3419,24 @@
         target3DY = (((e.beta || 0) - 45) / 45) * 3.5;
       });
 
+      const clock3D = new THREE.Clock();
       function animate3D() {
+        const t = clock3D.getElapsedTime();
         const scrollY = window.scrollY;
-        knotMesh.rotation.y += 0.004;
-        knotMesh.rotation.x += 0.002;
+        crystalKnot.rotation.y += 0.004;
+        crystalKnot.rotation.x += 0.002;
+        wireKnot.rotation.copy(crystalKnot.rotation);
         haloMesh.rotation.z -= 0.0035;
+        halo2.rotation.x += 0.0028;
+
+        satellites.forEach((s, idx) => {
+          const a = s.baseAngle + t * (0.35 + idx * 0.04);
+          s.mesh.position.x = 10 + Math.cos(a) * 9.5;
+          s.mesh.position.z = -5 + Math.sin(a) * 4.5;
+          s.mesh.rotation.y += 0.02;
+        });
+
+        dustCloud.rotation.y = t * 0.02;
 
         sculptureGroup.position.x += (target3DX - sculptureGroup.position.x) * 0.05;
         sculptureGroup.position.y += (target3DY + scrollY * 0.004 - sculptureGroup.position.y) * 0.05;
@@ -3351,11 +3458,24 @@
     /* ==========================================================================
        7. SPOTLIGHT CARDS & SCROLL TELEMETRY
        ========================================================================== */
+    const isTouchPointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
     document.querySelectorAll('.spotlight-card').forEach(card => {
       card.addEventListener('mousemove', e => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        const relX = e.clientX - rect.left;
+        const relY = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${relX}px`);
+        card.style.setProperty('--mouse-y', `${relY}px`);
+        if (!isTouchPointer) {
+          const rx = ((relY - rect.height / 2) / (rect.height / 2)) * -3.2;
+          const ry = ((relX - rect.width / 2) / (rect.width / 2)) * 3.2;
+          card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        if (!isTouchPointer) {
+          card.style.transform = '';
+        }
       });
     });
 
