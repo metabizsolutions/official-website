@@ -1,3516 +1,959 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-  <title>MetaBiz Solutions — Elite Software, POS, Web & Digital Agency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="MetaBiz Solutions is a software development company building custom POS systems, full-stack web apps, mobile apps, desktop software, and industrial automation solutions.">
+  <meta name="theme-color" content="#0052cc">
+  <title>MetaBiz Solutions — Custom Software, POS, Web &amp; Mobile Development</title>
 
-  <!-- Premium Google Fonts: Syne (Display), Plus Jakarta Sans (UI), JetBrains Mono (Specs) -->
+  <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome 6.5 -->
+  <!-- Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <style>
-    /* ==========================================================================
-       1. DUAL-THEME SPATIAL DESIGN SYSTEM (DARK & LIGHT MODES)
-       ========================================================================== */
-    :root,
-    [data-theme="dark"] {
-      --bg-base: #05070f;
-      --bg-elevated: rgba(14, 19, 34, 0.68);
-      --bg-card: rgba(18, 24, 42, 0.58);
-      --bg-card-hover: rgba(24, 32, 56, 0.78);
-      --bg-glass-pill: rgba(255, 255, 255, 0.05);
-      --bg-nav: rgba(10, 14, 26, 0.78);
-      --bg-modal: rgba(11, 15, 28, 0.96);
-
-      --text-main: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #8b9bb4;
-
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.2);
-      --shadow-ambient: 0 24px 60px rgba(0, 0, 0, 0.55);
-      --grid-line: rgba(255, 255, 255, 0.025);
-      --map-filter: invert(90%) hue-rotate(180deg) contrast(1.05);
-    }
-
-    [data-theme="light"] {
-      --bg-base: #f4f7fb;
-      --bg-elevated: rgba(255, 255, 255, 0.82);
-      --bg-card: rgba(255, 255, 255, 0.75);
-      --bg-card-hover: rgba(255, 255, 255, 0.96);
-      --bg-glass-pill: rgba(15, 23, 42, 0.05);
-      --bg-nav: rgba(255, 255, 255, 0.85);
-      --bg-modal: rgba(255, 255, 255, 0.98);
-
-      --text-main: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-
-      --border-subtle: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.18);
-      --shadow-ambient: 0 20px 50px rgba(15, 23, 42, 0.08);
-      --grid-line: rgba(15, 23, 42, 0.035);
-      --map-filter: grayscale(0.1) contrast(1.02);
-    }
-
-    :root {
-      /* Switchable Brand Accents */
-      --primary: #00d2ff;
-      --secondary: #7928ca;
-      --accent: #ff2a85;
-      --emerald: #10b981;
-      --gold: #f59e0b;
-
-      --font-display: 'Syne', sans-serif;
-      --font-sans: 'Plus Jakarta Sans', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      * {
-        cursor: none !important;
-      }
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      overflow-x: clip;
-      transition: background-color 0.45s ease, color 0.45s ease;
-    }
-
-    body {
-      background-color: var(--bg-base);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: clip;
-      position: relative;
-      line-height: 1.65;
-      transition: background-color 0.45s ease, color 0.45s ease;
-    }
-
-    ::selection {
-      background: var(--primary);
-      color: #05070f;
-    }
-
-    /* ==========================================================================
-       2. 3D WEBGL & 2D COMET TAIL CANVASES
-       ========================================================================== */
-    #webgl-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #comet-fx-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 99998;
-      pointer-events: none;
-    }
-
-    /* Ambient Aurora Mesh Blobs */
-    .ambient-aurora {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(130px);
-      opacity: 0.26;
-      animation: floatAurora 24s ease-in-out infinite alternate;
-    }
-
-    [data-theme="light"] .aurora-orb {
-      opacity: 0.18;
-    }
-
-    .orb-1 {
-      width: 520px;
-      height: 520px;
-      background: var(--primary);
-      top: -12%;
-      left: -8%;
-    }
-
-    .orb-2 {
-      width: 480px;
-      height: 480px;
-      background: var(--secondary);
-      top: 42%;
-      right: -10%;
-      animation-delay: -7s;
-    }
-
-    .orb-3 {
-      width: 440px;
-      height: 440px;
-      background: var(--accent);
-      bottom: -10%;
-      left: 22%;
-      animation-delay: -14s;
-    }
-
-    @keyframes floatAurora {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(60px, 40px) scale(1.12); }
-      100% { transform: translate(-40px, 80px) scale(0.92); }
-    }
-
-    .spatial-grid-overlay {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 64px 64px;
-      z-index: 1;
-      pointer-events: none;
-      mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 90%);
-      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 30%, transparent 90%);
-    }
-
-    /* Top Scroll Progress Telemetry Bar */
-    .scroll-progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: rgba(128, 128, 128, 0.1);
-      z-index: 9999;
-    }
-
-    .scroll-progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
-      box-shadow: 0 0 16px var(--primary);
-      transition: width 0.08s linear;
-    }
-
-    /* ==========================================================================
-       3. CUSTOM GLOWING COMET HEAD CURSOR (DESKTOP)
-       ========================================================================== */
-    #cursor-wrapper {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 99999;
-      overflow: hidden;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      #cursor-wrapper {
-        display: none !important;
-      }
-    }
-
-    .comet-head-node {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 28px;
-      height: 28px;
-      transform: translate(-50%, -50%);
-      z-index: 100000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s var(--ease-out-expo);
-    }
-
-    .comet-star-svg {
-      width: 24px;
-      height: 24px;
-      filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px var(--primary));
-      animation: pulseCometStar 2.5s infinite ease-in-out;
-    }
-
-    @keyframes pulseCometStar {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50% { transform: scale(1.18) rotate(45deg); }
-    }
-
-    .cursor-pill {
-      position: fixed;
-      top: 0;
-      left: 0;
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      padding: 3px 9px;
-      border-radius: 100px;
-      opacity: 0;
-      transform: translate(-50%, 18px) scale(0.85);
-      transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo);
-      white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0, 210, 255, 0.45);
-      z-index: 100001;
-    }
-
-    body.cursor-hover .comet-head-node {
-      transform: translate(-50%, -50%) scale(1.35);
-    }
-
-    body.cursor-hover .cursor-pill {
-      opacity: 1;
-      transform: translate(-50%, 24px) scale(1);
-    }
-
-    body.cursor-click .comet-head-node {
-      transform: translate(-50%, -50%) scale(0.8);
-    }
-
-    /* ==========================================================================
-       4. UPPER FLOATING BAR (WITH LIGHT/DARK SWITCH & NO MOBILE WHATSAPP)
-       ========================================================================== */
-    header {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 40px);
-      max-width: 1280px;
-      z-index: 920;
-      background: var(--bg-nav);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 100px;
-      padding: 0.55rem 1.15rem;
-      box-shadow: var(--shadow-ambient);
-      transition: all 0.35s var(--ease-out-expo);
-    }
-
-    header.scrolled {
-      top: 12px;
-      border-color: var(--border-strong);
-    }
-
-    .nav-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      text-decoration: none;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .logo img {
-      height: 36px;
-      width: 36px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-    }
-
-    .logo-text {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--text-main) 30%, var(--primary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.03em;
-    }
-
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      gap: 0.2rem;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 0.45rem 0.9rem;
-      border-radius: 100px;
-      transition: all 0.25s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--text-main);
-      background: var(--bg-glass-pill);
-    }
-
-    .nav-right-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      flex-shrink: 0;
-    }
-
-    /* Brand Accent Swatches */
-    .swatch-group {
-      display: flex;
-      align-items: center;
-      gap: 0.38rem;
-      padding-right: 0.6rem;
-      border-right: 1px solid var(--border-subtle);
-    }
-
-    .swatch-btn {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .swatch-btn.active,
-    .swatch-btn:hover {
-      transform: scale(1.22);
-      box-shadow: 0 0 10px currentColor;
-    }
-
-    /* Dedicated Light / Dark Mode Switch Button in Upper Bar */
-    .theme-mode-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      padding: 0.42rem 0.85rem;
-      border-radius: 100px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      transition: all 0.3s var(--ease-out-expo);
-    }
-
-    .theme-mode-switch:hover {
-      border-color: var(--primary);
-      transform: translateY(-1px);
-    }
-
-    .theme-mode-switch i {
-      color: var(--gold);
-      font-size: 0.85rem;
-      transition: transform 0.4s var(--ease-out-expo);
-    }
-
-    [data-theme="light"] .theme-mode-switch i {
-      color: var(--secondary);
-      transform: rotate(180deg);
-    }
-
-    /* Desktop-Only Header CTA (Hidden on Mobile) */
-    .nav-cta-desktop {
-      padding: 0.5rem 1.15rem !important;
-      font-size: 0.8rem !important;
-    }
-
-    /* Mobile Bottom Spatial App Dock */
-    .mobile-bottom-dock {
-      display: none;
-      position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 440px;
-      background: var(--bg-nav);
-      backdrop-filter: blur(26px) saturate(180%);
-      -webkit-backdrop-filter: blur(26px) saturate(180%);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 0.45rem 0.5rem;
-      z-index: 950;
-      box-shadow: var(--shadow-ambient);
-      justify-content: space-around;
-      align-items: center;
-    }
-
-    .dock-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.2rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-family: var(--font-mono);
-      font-size: 0.58rem;
-      font-weight: 600;
-      padding: 0.42rem 0.65rem;
-      border-radius: 16px;
-      transition: all 0.25s ease;
-      background: transparent;
-      border: none;
-    }
-
-    .dock-btn i {
-      font-size: 1.02rem;
-    }
-
-    .dock-btn.active,
-    .dock-btn:active {
-      color: var(--text-main);
-      background: var(--bg-glass-pill);
-    }
-
-    .dock-btn.active i {
-      color: var(--primary);
-    }
-
-    /* ==========================================================================
-       5. SPATIAL BENTO CARDS, BUTTONS & TYPOGRAPHY
-       ========================================================================== */
-    main {
-      position: relative;
-      z-index: 10;
-    }
-
-    section {
-      padding: 6.5rem 24px;
-      position: relative;
-      max-width: 1320px;
-      margin: 0 auto;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 3.75rem;
-    }
-
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--primary);
-      background: rgba(0, 210, 255, 0.08);
-      border: 1px solid rgba(0, 210, 255, 0.25);
-      padding: 0.36rem 0.95rem;
-      border-radius: 100px;
-      margin-bottom: 1rem;
-      display: inline-block;
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.25rem);
-      color: var(--text-main);
-      margin-bottom: 0.85rem;
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-    }
-
-    .section-title span {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .section-desc {
-      max-width: 620px;
-      margin: 0 auto;
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
-
-    .btn-premium {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      padding: 0.92rem 1.85rem;
-      border-radius: 100px;
-      font-weight: 700;
-      font-family: var(--font-sans);
-      text-decoration: none;
-      transition: all 0.35s var(--ease-out-expo);
-      font-size: 0.92rem;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #ffffff;
-      box-shadow: 0 12px 32px rgba(0, 210, 255, 0.28);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:active {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 18px 42px rgba(0, 210, 255, 0.45);
-      color: #ffffff;
-    }
-
-    .btn-secondary {
-      background: var(--bg-glass-pill);
-      color: var(--text-main);
-      border-color: var(--border-strong);
-      backdrop-filter: blur(12px);
-    }
-
-    .btn-secondary:hover,
-    .btn-secondary:active {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-3px);
-    }
-
-    /* Spatial Spotlight Effect on Cards (3D Glass & Specular Bevel) */
-    .spotlight-card {
-      position: relative;
-      background: var(--bg-card);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
-      border: 1px solid var(--border-subtle);
-      border-top: 1px solid var(--border-strong);
-      border-radius: 24px;
-      box-shadow: var(--shadow-ambient), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-      transition: transform 0.28s var(--ease-out-expo), border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease;
-      overflow: hidden;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .spotlight-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 210, 255, 0.14), transparent 45%);
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-    }
-
-    .spotlight-card:hover {
-      border-color: rgba(0, 210, 255, 0.42);
-      background: var(--bg-card-hover);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45), 0 0 32px rgba(0, 210, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .spotlight-card:hover::after {
-      opacity: 1;
-    }
-
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
-    }
-
-    .reveal-on-scroll.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       6. HERO SECTION + INTERACTIVE PROJECT ARCHITECT
-       ========================================================================== */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding-top: 7.5rem;
-      padding-bottom: 4rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 3rem;
-      align-items: center;
-      width: 100%;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 210, 255, 0.09);
-      border: 1px solid rgba(0, 210, 255, 0.28);
-      color: var(--primary);
-      padding: 0.42rem 1rem;
-      border-radius: 100px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-bottom: 1.4rem;
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5.2vw, 4.5rem);
-      line-height: 1.04;
-      margin-bottom: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-main);
-    }
-
-    .hero-title span.glow-txt {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      font-size: 1.08rem;
-      color: var(--text-muted);
-      margin-bottom: 2.1rem;
-      max-width: 590px;
-      line-height: 1.75;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 0.9rem;
-      flex-wrap: wrap;
-    }
-
-    /* Interactive Project Cost & Timeline Estimator Card */
-    .estimator-card {
-      padding: 1.75rem;
-      border-color: var(--border-strong);
-    }
-
-    .estimator-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 0.9rem;
-      margin-bottom: 1.1rem;
-      border-bottom: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .est-service-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .est-service-btn {
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      border-radius: 14px;
-      padding: 0.68rem 0.8rem;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      transition: all 0.22s ease;
-    }
-
-    .est-service-btn i {
-      color: var(--primary);
-      font-size: 0.95rem;
-    }
-
-    .est-service-btn.active,
-    .est-service-btn:hover {
-      background: rgba(0, 210, 255, 0.14);
-      border-color: var(--primary);
-      color: var(--text-main);
-    }
-
-    .est-addons-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .est-addon-chip {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 0.36rem 0.75rem;
-      border-radius: 100px;
-      transition: all 0.2s ease;
-    }
-
-    .est-addon-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .est-output-box {
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .est-price-val {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: block;
-    }
-
-    .est-time-val {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--emerald);
-      font-weight: 600;
-    }
-
-    /* ==========================================================================
-       7. COUNTERS, ABOUT & SERVICES SECTIONS
-       ========================================================================== */
-    .counters {
-      padding: 2rem 24px;
-    }
-
-    .counters-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-    }
-
-    .counter-card {
-      text-align: center;
-      padding: 1.85rem 1.25rem;
-    }
-
-    .counter-icon {
-      font-size: 1.8rem;
-      margin-bottom: 0.75rem;
-      color: var(--primary);
-    }
-
-    .counter-num-box {
-      font-size: 2.35rem;
-      font-weight: 800;
-      font-family: var(--font-display);
-      color: var(--text-main);
-      line-height: 1;
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-    }
-
-    .counter-card p {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    /* About Section */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
-
-    .about-image-wrapper {
-      aspect-ratio: 4 / 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .about-placeholder-art {
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 30% 30%, rgba(0, 210, 255, 0.22), rgba(121, 40, 202, 0.2), transparent 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .about-art-shape {
-      width: 180px;
-      height: 180px;
-      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      opacity: 0.45;
-      filter: blur(18px);
-      animation: morphShape 8s infinite alternate ease-in-out;
-    }
-
-    @keyframes morphShape {
-      0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg) scale(1); }
-      100% { border-radius: 60% 40% 40% 60% / 50% 60% 40% 50%; transform: rotate(45deg) scale(1.15); }
-    }
-
-    .about-art-overlay-card {
-      position: absolute;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 1.75rem;
-      width: 82%;
-      text-align: center;
-      backdrop-filter: blur(18px);
-      box-shadow: var(--shadow-ambient);
-    }
-
-    .about-art-overlay-card h4 {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      color: var(--text-main);
-      margin-bottom: 0.35rem;
-    }
-
-    .about-art-overlay-card p {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--primary);
-    }
-
-    .about-content h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.2vw, 2.5rem);
-      color: var(--text-main);
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-    }
-
-    .about-content p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-      margin-bottom: 2rem;
-      line-height: 1.75;
-    }
-
-    .about-features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.15rem;
-    }
-
-    .about-feat-item {
-      padding: 1.25rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .about-feat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(0, 210, 255, 0.12);
-      border: 1px solid rgba(0, 210, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .about-feat-info h5 {
-      font-family: var(--font-display);
-      color: var(--text-main);
-      font-size: 1.02rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .about-feat-info p {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin: 0;
-    }
-
-    /* Services Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .service-card {
-      padding: 2.25rem 1.85rem;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-icon-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: rgba(0, 210, 255, 0.1);
-      border: 1px solid rgba(0, 210, 255, 0.28);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.55rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .service-card:nth-child(2) .service-icon-box { color: var(--secondary); border-color: rgba(121, 40, 202, 0.35); background: rgba(121, 40, 202, 0.12); }
-    .service-card:nth-child(3) .service-icon-box { color: var(--accent); border-color: rgba(255, 42, 133, 0.35); background: rgba(255, 42, 133, 0.12); }
-    .service-card:nth-child(4) .service-icon-box { color: var(--emerald); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.12); }
-    .service-card:nth-child(5) .service-icon-box { color: var(--gold); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
-
-    .service-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      color: var(--text-main);
-      margin-bottom: 0.75rem;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.68;
-      margin-bottom: 1.5rem;
-      flex-grow: 1;
-    }
-
-    .service-learn-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--primary);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.25s ease;
-    }
-
-    .service-card:hover .service-learn-more {
-      transform: translateX(5px);
-    }
-
-    .service-talent-banner {
-      margin-top: 2.5rem;
-      padding: 1.75rem 2rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .service-talent-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: rgba(0, 210, 255, 0.15);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       8. PORTFOLIO / 11 CASE STUDIES SECTION
-       ========================================================================== */
-    .portfolio-filters {
-      display: flex;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 0.55rem 1.25rem;
-      border-radius: 100px;
-      font-weight: 600;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      transition: all 0.25s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 6px 20px rgba(0, 210, 255, 0.3);
-    }
-
-    .portfolio-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-    }
-
-    .portfolio-card {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-    }
-
-    .portfolio-img-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: radial-gradient(circle at 50% 35%, rgba(0, 210, 255, 0.18), rgba(121, 40, 202, 0.14), transparent 90%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .portfolio-placeholder-icon {
-      font-size: 3rem;
-      color: var(--primary);
-      filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.35));
-      transition: transform 0.35s ease;
-    }
-
-    .portfolio-card:hover .portfolio-placeholder-icon {
-      transform: scale(1.12) rotate(5deg);
-    }
-
-    .portfolio-meta {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--primary);
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 4px 11px;
-      border-radius: 100px;
-      backdrop-filter: blur(10px);
-    }
-
-    .project-budget-badge {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      background: linear-gradient(135deg, var(--accent), var(--secondary));
-      color: #ffffff;
-      padding: 4px 12px;
-      border-radius: 100px;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      box-shadow: 0 4px 15px rgba(255, 42, 133, 0.35);
-    }
-
-    .portfolio-info {
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex-grow: 1;
-    }
-
-    .portfolio-info h4 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      color: var(--text-main);
-      margin-bottom: 0.6rem;
-      line-height: 1.3;
-    }
-
-    .portfolio-info p {
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin-bottom: 1.25rem;
-      flex-grow: 1;
-    }
-
-    .portfolio-tag-list {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .portfolio-tag {
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-secondary);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .portfolio-card-featured {
-      grid-column: span 3;
-      display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-    }
-
-    .portfolio-img-featured {
-      height: 100%;
-      aspect-ratio: auto;
-      min-height: 340px;
-      border-bottom: none;
-      border-right: 1px solid var(--border-subtle);
-    }
-
-    .portfolio-feature-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px 14px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 1.1rem;
-    }
-
-    /* ==========================================================================
-       9. TESTIMONIALS, TEAM, FAQ & CONTACT SECTIONS
-       ========================================================================== */
-    .testimonial-filter-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .testi-chip {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      padding: 0.42rem 0.95rem;
-      border-radius: 100px;
-      transition: all 0.25s ease;
-    }
-
-    .testi-chip.active,
-    .testi-chip:hover {
-      background: rgba(0, 210, 255, 0.15);
-      border-color: var(--primary);
-      color: var(--text-main);
-    }
-
-    .testimonials-container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    .testimonial-slider {
-      overflow: hidden;
-      touch-action: pan-y;
-    }
-
-    .testimonial-track {
-      display: flex;
-      transition: transform 0.55s var(--ease-out-expo);
-      width: 100%;
-    }
-
-    .testimonial-slide {
-      min-width: 100%;
-      padding: 3.5rem 3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .quote-icon {
-      font-size: 2.5rem;
-      color: var(--primary);
-      opacity: 0.5;
-      margin-bottom: 1.15rem;
-    }
-
-    .testimonial-slide p {
-      font-size: 1.15rem;
-      color: var(--text-main);
-      line-height: 1.75;
-      margin-bottom: 1.75rem;
-      font-style: italic;
-      max-width: 760px;
-    }
-
-    .client-info h4 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      color: var(--text-main);
-      margin-bottom: 4px;
-    }
-
-    .client-info span {
-      color: var(--primary);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .star-rating {
-      color: var(--gold);
-      font-size: 0.95rem;
-      letter-spacing: 3px;
-    }
-
-    .slider-controls {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .slider-arrow {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.25s ease;
-    }
-
-    .slider-arrow:hover {
-      background: var(--primary);
-      color: #05070f;
-    }
-
-    .slider-counter-pill {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      padding: 0.35rem 0.95rem;
-      border-radius: 100px;
-    }
-
-    /* Team Grid */
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1.15rem;
-    }
-
-    .team-card {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .team-img-box {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      position: relative;
-      background: #101626;
-    }
-
-    .team-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
-    }
-
-    .team-card:hover .team-img-box img {
-      transform: scale(1.08);
-    }
-
-    .team-info {
-      padding: 1rem 0.75rem 0.65rem;
-      text-align: center;
-    }
-
-    .team-info h3 {
-      font-family: var(--font-display);
-      font-size: 1.02rem;
-      color: var(--text-main);
-      margin-bottom: 2px;
-    }
-
-    .team-info span {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--primary);
-      text-transform: uppercase;
-    }
-
-    .team-social-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding: 0.5rem 0.5rem 1rem;
-      margin-top: auto;
-    }
-
-    .social-btn {
-      width: 31px;
-      height: 31px;
-      border-radius: 8px;
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: all 0.22s ease;
-      font-size: 0.8rem;
-    }
-
-    .social-btn:hover,
-    .social-btn:active {
-      background: var(--primary);
-      color: #05070f;
-      border-color: var(--primary);
-      transform: translateY(-2px);
-    }
-
-    /* FAQ Accordion */
-    .faq-container {
-      max-width: 820px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-    }
-
-    .faq-header {
-      padding: 1.35rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      user-select: none;
-    }
-
-    .faq-header h3 {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      color: var(--text-main);
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .faq-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--bg-glass-pill);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      transition: all 0.3s ease;
-      flex-shrink: 0;
-    }
-
-    .faq-item.active .faq-icon {
-      background: var(--primary);
-      color: #05070f;
-      transform: rotate(45deg);
-    }
-
-    .faq-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s var(--ease-out-expo);
-    }
-
-    .faq-content {
-      padding: 0 1.5rem 1.4rem;
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    /* Contact & Map */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 2rem;
-    }
-
-    .contact-info-panel,
-    .contact-form-panel {
-      padding: 2.5rem;
-    }
-
-    .contact-info-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      margin: 2rem 0;
-    }
-
-    .contact-info-item {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .contact-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: rgba(0, 210, 255, 0.1);
-      border: 1px solid rgba(0, 210, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary);
-      font-size: 1.15rem;
-      flex-shrink: 0;
-    }
-
-    .contact-text h5 {
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-
-    .contact-text p {
-      color: var(--text-main);
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .map-section {
-      margin-top: 2rem;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      height: 320px;
-      box-shadow: var(--shadow-ambient);
-    }
-
-    .map-section iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      filter: var(--map-filter);
-      transition: filter 0.4s ease;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(24px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 4.5rem 24px 2.5rem;
-      position: relative;
-      z-index: 10;
-    }
-
-    .footer-grid {
-      max-width: 1280px;
-      margin: 0 auto 3rem;
-      display: grid;
-      grid-template-columns: 1.3fr 0.8fr 0.8fr 1.1fr;
-      gap: 2.5rem;
-    }
-
-    .footer-links h4 {
-      color: var(--text-main);
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      margin-bottom: 1.1rem;
-    }
-
-    .footer-links ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .footer-links a {
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--primary);
-    }
-
-    .footer-bottom {
-      max-width: 1280px;
-      margin: 0 auto;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-    }
-
-    /* Case Study Modal */
-    .case-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 5, 11, 0.85);
-      backdrop-filter: blur(20px);
-      z-index: 9600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      padding: 1.25rem;
-    }
-
-    .case-modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .case-modal-window {
-      width: 100%;
-      max-width: 720px;
-      background: var(--bg-modal);
-      border: 1px solid var(--border-strong);
-      border-radius: 26px;
-      padding: 2rem;
-      box-shadow: var(--shadow-ambient);
-      transform: scale(0.94);
-      transition: transform 0.3s var(--ease-out-expo);
-    }
-
-    .case-modal-backdrop.open .case-modal-window {
-      transform: scale(1);
-    }
-
-    /* ==========================================================================
-       10. MOBILE & TABLET RESPONSIVENESS
-       ========================================================================== */
-    @media (max-width: 1080px) {
-      .hero-grid,
-      .about-grid,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-      .services-grid,
-      .portfolio-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .portfolio-card-featured {
-        grid-column: span 2;
-        grid-template-columns: 1fr;
-      }
-      .team-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      /* Remove Top Navigation Links & Remove WhatsApp "Get Started" Button on Mobile */
-      .nav-menu,
-      .nav-cta-desktop {
-        display: none !important;
-      }
-
-      header {
-        top: 12px;
-        width: calc(100% - 24px);
-        padding: 0.45rem 0.9rem;
-      }
-
-      .mobile-bottom-dock {
-        display: flex;
-      }
-
-      section {
-        padding: 4rem 16px;
-      }
-
-      .hero {
-        padding-top: 5.5rem;
-        min-height: auto;
-      }
-
-      .hero-title {
-        font-size: clamp(1.95rem, 8vw, 2.75rem);
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .hero-actions .btn-premium {
-        width: 100%;
-      }
-
-      .est-service-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .counters-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-features,
-      .services-grid,
-      .portfolio-grid {
-        grid-template-columns: 1fr !important;
-      }
-
-      .portfolio-card-featured {
-        grid-column: span 1 !important;
-      }
-
-      .portfolio-feature-list {
-        grid-template-columns: 1fr;
-      }
-
-      .portfolio-filters,
-      .testimonial-filter-bar {
-        flex-wrap: nowrap;
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-      }
-      .portfolio-filters::-webkit-scrollbar,
-      .testimonial-filter-bar::-webkit-scrollbar {
-        display: none;
-      }
-
-      .filter-btn,
-      .testi-chip {
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .testimonial-slide {
-        padding: 2.25rem 1.25rem;
-      }
-
-      .testimonial-slide p {
-        font-size: 0.98rem;
-      }
-
-      .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .service-talent-banner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .contact-info-panel,
-      .contact-form-panel {
-        padding: 1.75rem 1.25rem;
-      }
-
-      footer {
-        padding-bottom: 7.5rem;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .team-grid,
-      .counters-grid {
-        grid-template-columns: 1fr;
-      }
-      .theme-mode-label {
-        display: none;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress-track">
-    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-  </div>
-
-  <!-- Ambient Aurora Glow Orbs -->
-  <div class="ambient-aurora">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-  </div>
-
-  <!-- 3D WebGL Morphing Torus Sculpture Canvas -->
-  <canvas id="webgl-canvas"></canvas>
-
-  <!-- 2D Glowing Comet Tail & Cosmic Stardust Canvas (Traces Mouse & Mobile Swipes) -->
-  <canvas id="comet-fx-canvas"></canvas>
-
-  <div class="spatial-grid-overlay"></div>
-
-  <!-- Custom Glowing Comet Star Cursor (Desktop) -->
-  <div id="cursor-wrapper">
-    <div class="comet-head-node" id="cometHeadNode">
-      <svg class="comet-star-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="16" cy="16" r="5" fill="#ffffff"/>
-        <path d="M16 1L18.8 13.2L31 16L18.8 18.8L16 31L13.2 18.8L1 16L13.2 13.2L16 1Z" fill="url(#cometStarGrad)"/>
-        <defs>
-          <radialGradient id="cometStarGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(16 16) rotate(90) scale(15)">
-            <stop stop-color="#ffffff"/>
-            <stop offset="0.45" stop-color="var(--primary)"/>
-            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-      </svg>
-    </div>
-    <span class="cursor-pill" id="cursorPill">EXPLORE</span>
-  </div>
-
-  <!-- Upper Floating Bar (Clean on Mobile + Light/Dark Switch) -->
-  <header id="header">
-    <div class="nav-container">
-      <a href="#home" class="logo" data-cursor="HOME">
-        <img src="./images/image.png" alt="MetaBiz Logo" onerror="this.src='https://placehold.co/100x100/0a0f1d/00d2ff?text=MB'">
-        <span class="logo-text">MetaBiz</span>
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="MetaBiz Solutions Home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="mbLeft" x1="2" y1="8" x2="19" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0052FF"/>
+              <stop offset="1" stop-color="#0B2545"/>
+            </linearGradient>
+            <linearGradient id="mbRight" x1="21" y1="6" x2="38" y2="34" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0B2545"/>
+              <stop offset="1" stop-color="#00B4D8"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 13.5L11.5 9L19 14.5V33L14.5 30.2V17.4L11.5 22.8L8.5 17.4V26.6L4 23.8V13.5Z" fill="url(#mbLeft)"/>
+          <path d="M21 6.5L36.5 14L29.5 20L37 25.5L21 34.5V6.5ZM25.5 13.8V18.2L30.2 15.8L25.5 13.8ZM25.5 22.6V27.2L30.8 24.4L25.5 22.6Z" fill="url(#mbRight)" fill-rule="evenodd" clip-rule="evenodd"/>
+        </svg>
+        <span class="brand-wordmark">MetaBiz <span>Solutions</span></span>
       </a>
 
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#home" class="nav-link active" data-cursor="HOME">Home</a></li>
-        <li><a href="#about" class="nav-link" data-cursor="ABOUT">About</a></li>
-        <li><a href="#services" class="nav-link" data-cursor="SERVICES">Services</a></li>
-        <li><a href="#portfolio" class="nav-link" data-cursor="PROJECTS">Projects (12)</a></li>
-        <li><a href="#testimonials" class="nav-link" data-cursor="REVIEWS">Reviews (20)</a></li>
-        <li><a href="#team" class="nav-link" data-cursor="TEAM">Team</a></li>
-        <li><a href="#faq" class="nav-link" data-cursor="FAQ">FAQ</a></li>
-      </ul>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
 
-      <div class="nav-right-actions">
-        <!-- Brand Accent Swatches -->
-        <div class="swatch-group" title="Switch Brand Accent">
-          <button class="swatch-btn active" style="background:#00d2ff; color:#00d2ff;" onclick="setBrandTheme('#00d2ff','#7928ca','#ff2a85',this)" data-cursor="CYBER_BLUE" aria-label="Blue Theme"></button>
-          <button class="swatch-btn" style="background:#10b981; color:#10b981;" onclick="setBrandTheme('#10b981','#00d2ff','#f59e0b',this)" data-cursor="EMERALD" aria-label="Emerald Theme"></button>
-          <button class="swatch-btn" style="background:#ff5e36; color:#ff5e36;" onclick="setBrandTheme('#ff5e36','#7928ca','#00d2ff',this)" data-cursor="SOLAR" aria-label="Solar Theme"></button>
-        </div>
-
-        <!-- Light / Dark Mode Switch -->
-        <button type="button" class="theme-mode-switch" id="themeModeSwitch" onclick="toggleColorScheme()" data-cursor="THEME_MODE" aria-label="Toggle Light/Dark Mode">
-          <i class="fas fa-sun" id="themeModeIcon"></i>
-          <span class="theme-mode-label" id="themeModeLabel">Light</span>
+      <div class="nav-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Start a Project</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+          <i class="fas fa-bars"></i>
         </button>
-
-        <!-- Desktop-Only Get Started Button (Hidden on Mobile) -->
-        <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I'd%20like%20to%20get%20started%20on%20a%20digital%20solution%20project!" target="_blank" rel="noopener" class="btn-premium btn-primary nav-cta-desktop" data-cursor="WHATSAPP">
-          <i class="fab fa-whatsapp"></i> Get Started
-        </a>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Bottom Agency App Dock -->
-  <div class="mobile-bottom-dock">
-    <a href="#home" class="dock-btn active">
-      <i class="fas fa-wand-magic-sparkles"></i>
-      <span>Architect</span>
-    </a>
-    <a href="#services" class="dock-btn">
-      <i class="fas fa-cubes"></i>
-      <span>Services</span>
-    </a>
-    <a href="#portfolio" class="dock-btn">
-      <i class="fas fa-briefcase"></i>
-      <span>Work (12)</span>
-    </a>
-    <a href="#team" class="dock-btn">
-      <i class="fas fa-users"></i>
-      <span>Team</span>
-    </a>
-    <a href="#contact" class="dock-btn">
-      <i class="fab fa-whatsapp"></i>
-      <span>Consult</span>
-    </a>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <ul class="mobile-nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Work &amp; Case Studies</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonials">Client Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://wa.me/923226527520?text=Hello%20MetaBiz%20Solutions%2C%20I'd%20like%20to%20discuss%20a%20software%20project." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-full">
+        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+    </div>
   </div>
 
-  <main>
-    <!-- HERO SECTION + INTERACTIVE PROJECT ARCHITECT -->
+  <main id="main">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
     <section class="hero" id="home">
-      <div class="hero-grid">
-        <div class="hero-content reveal-on-scroll in-view">
-          <div class="hero-badge">
-            <i class="fas fa-sparkles"></i>
-            <span>Your Digital Evolution Starts Here</span>
-          </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Software Engineering Studio &bull; Pakistan &amp; Global
+          </span>
           <h1 class="hero-title">
-            Empowering Brands <br>
-            With <span class="glow-txt">MetaBiz Solutions</span>
+            Software built to run <span class="accent">real businesses</span> smoothly.
           </h1>
-          <p class="hero-subtitle">
-            We combine elite-level software development, world-class custom web design, and visual strategies to elevate your brand presence globally. High performance. Sleek aesthetics. Modern scaling.
+          <p class="hero-lead">
+            MetaBiz Solutions designs and builds custom POS systems, full-stack web applications, mobile apps, desktop software, and industrial automation platforms—engineered for reliability, speed, and everyday operations.
           </p>
-          <div class="hero-actions">
-            <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20am%20interested%20in%20booking%20a%20consultation%20for%20a%20digital%20solution%20project!" target="_blank" rel="noopener" class="btn-premium btn-primary" data-cursor="BOOK_CALL">
-              <span>Book Consultation</span>
-              <i class="fab fa-whatsapp"></i>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary btn-lg">
+              Start a Project <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="#portfolio" class="btn-premium btn-secondary" data-cursor="CASE_STUDIES">
-              <span>Explore 12 Case Studies</span>
-              <i class="fas fa-arrow-down"></i>
+            <a href="#portfolio" class="btn btn-outline btn-lg">
+              Explore Our Work
             </a>
           </div>
+          <div class="hero-points">
+            <span><i class="fas fa-circle-check"></i> Direct developer communication</span>
+            <span><i class="fas fa-circle-check"></i> Offline-first &amp; cloud-ready</span>
+            <span><i class="fas fa-circle-check"></i> Post-launch maintenance</span>
+          </div>
         </div>
 
-        <!-- Interactive Instant Project Scope & PKR Estimator -->
-        <div class="spotlight-card estimator-card reveal-on-scroll" data-cursor="CONFIGURE">
-          <div class="estimator-topbar">
-            <span><i class="fas fa-sliders" style="color:var(--primary);"></i> INTERACTIVE SOLUTION ARCHITECT</span>
-            <span>INSTANT PKR QUOTE</span>
+        <!-- Shipped Work Snapshot Panel -->
+        <aside class="hero-panel" aria-label="Featured Shipped Projects">
+          <div class="hero-panel-head">
+            <span class="hero-panel-title"><i class="fas fa-code-branch"></i> Shipped Software</span>
+            <span class="hero-panel-badge">Live &amp; Active</span>
           </div>
+          <ul class="hero-project-list">
+            <li class="hero-project-item">
+              <div class="hp-left">
+                <div class="hp-icon"><i class="fas fa-cash-register"></i></div>
+                <div class="hp-meta">
+                  <h3>Crave Station POS</h3>
+                  <p>Restaurant POS &bull; Offline Sync &bull; Supabase</p>
+                </div>
+              </div>
+              <a href="https://crave-station.vercel.app" target="_blank" rel="noopener noreferrer" class="hp-link" aria-label="Open Crave Station POS live site">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+              </a>
+            </li>
+            <li class="hero-project-item">
+              <div class="hp-left">
+                <div class="hp-icon"><i class="fas fa-shield-halved"></i></div>
+                <div class="hp-meta">
+                  <h3>Find My Phone v2.0</h3>
+                  <p>Android Security &bull; Kotlin 120Hz &bull; GPS Recovery</p>
+                </div>
+              </div>
+              <a href="https://asadirfan970.github.io/FindMyPhoneWebsite/" target="_blank" rel="noopener noreferrer" class="hp-link" aria-label="Open Find My Phone live site">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+              </a>
+            </li>
+            <li class="hero-project-item">
+              <div class="hp-left">
+                <div class="hp-icon"><i class="fas fa-store"></i></div>
+                <div class="hp-meta">
+                  <h3>NexMart Monorepo</h3>
+                  <p>Next.js Storefront &bull; Admin Portal &bull; Prisma</p>
+                </div>
+              </div>
+              <a href="https://github.com/waseemfullstack88-prog/nexmart" target="_blank" rel="noopener noreferrer" class="hp-link" aria-label="Open NexMart GitHub repository">
+                <i class="fab fa-github"></i>
+              </a>
+            </li>
+            <li class="hero-project-item">
+              <div class="hp-left">
+                <div class="hp-icon"><i class="fas fa-car-side"></i></div>
+                <div class="hp-meta">
+                  <h3>Shamim Autos Website</h3>
+                  <p>TypeScript Web Catalog &bull; Companion to POS</p>
+                </div>
+              </div>
+              <a href="https://shamim-autos-website.vercel.app" target="_blank" rel="noopener noreferrer" class="hp-link" aria-label="Open Shamim Autos website">
+                <i class="fas fa-arrow-up-right-from-square"></i>
+              </a>
+            </li>
+          </ul>
+          <div class="hero-panel-foot">
+            <span>Public code &amp; live deployments</span>
+            <a href="#portfolio">View all <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.7rem;">
-            1. Select Your Core Solution:
+    <!-- ====================================================================
+         METRICS & TECH STACK STRIP
+         ==================================================================== -->
+    <section class="trust-strip" aria-label="Company overview and technology stack">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <span class="metric-val">6</span>
+            <span class="metric-label">Core team members</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">50+</span>
+            <span class="metric-label">Public repos &amp; shipped systems</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">20</span>
+            <span class="metric-label">Verified client reviews</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-val">100%</span>
+            <span class="metric-label">Direct engineer access</span>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <span class="stack-label">Core Technologies</span>
+          <div class="stack-list">
+            <span class="stack-pill">TypeScript</span>
+            <span class="stack-pill">React &amp; Next.js</span>
+            <span class="stack-pill">Node.js</span>
+            <span class="stack-pill">Laravel &amp; PHP</span>
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">C# / .NET</span>
+            <span class="stack-pill">Kotlin</span>
+            <span class="stack-pill">PostgreSQL</span>
+            <span class="stack-pill">SQLite &amp; MySQL</span>
+            <span class="stack-pill">Supabase &amp; Firebase</span>
+            <span class="stack-pill">PLC / HMI &amp; SCADA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SERVICES SECTION
+         ==================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2 class="section-title">End-to-end software services</h2>
+          <p class="section-subtitle">
+            From offline-capable retail checkout systems to modern cloud platforms, we build maintainable software tailored to your exact operational workflow.
           </p>
+        </div>
 
-          <div class="est-service-grid">
-            <button type="button" class="est-service-btn active" onclick="selectEstService(0, this)">
-              <i class="fas fa-cash-register"></i>
-              <span>POS System</span>
-            </button>
-            <button type="button" class="est-service-btn" onclick="selectEstService(1, this)">
-              <i class="fas fa-mobile-screen-button"></i>
-              <span>Mobile App</span>
-            </button>
-            <button type="button" class="est-service-btn" onclick="selectEstService(2, this)">
-              <i class="fas fa-gears"></i>
-              <span>Custom ERP / Bot</span>
-            </button>
-            <button type="button" class="est-service-btn" onclick="selectEstService(3, this)">
-              <i class="fab fa-shopify"></i>
-              <span>WordPress / Shopify</span>
-            </button>
-            <button type="button" class="est-service-btn" onclick="selectEstService(4, this)">
-              <i class="fas fa-laptop-code"></i>
-              <span>Custom Web App</span>
-            </button>
-            <button type="button" class="est-service-btn" onclick="selectEstService(5, this)">
-              <i class="fas fa-bezier-curve"></i>
-              <span>Brand &amp; UI/UX Kit</span>
-            </button>
-          </div>
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-cash-register"></i></div>
+            <h3>POS &amp; Retail Systems</h3>
+            <p>Custom point-of-sale platforms for restaurants, bakeries, pharmacies, auto parts, and supermarkets—with recipe costing, KOT screens, barcode lookup, shifts, and offline resilience.</p>
+            <div class="service-tags">
+              <span class="tag">Desktop</span>
+              <span class="tag">Web POS</span>
+              <span class="tag">Offline Sync</span>
+            </div>
+          </article>
 
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.55rem;">
-            2. Add Optional Power Modules:
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-globe"></i></div>
+            <h3>Full-Stack Web Applications</h3>
+            <p>Production web platforms, admin portals, booking systems, LMS suites, and real-time collaboration tools built with modern TypeScript, React, Next.js, Node.js, and Laravel.</p>
+            <div class="service-tags">
+              <span class="tag">React / Next.js</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-mobile-screen-button"></i></div>
+            <h3>Mobile Apps &amp; Security Tools</h3>
+            <p>Native Kotlin Android applications and cross-platform PWAs featuring real-time cloud sync, GPS recovery, background services, and clean, responsive mobile interfaces.</p>
+            <div class="service-tags">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">PWA</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-desktop"></i></div>
+            <h3>Custom Desktop &amp; ERP Software</h3>
+            <p>Lightweight Windows applications for inventory ledgers, supplier tracking, tailoring orders, thermal printing, and automated backups using Python, C#, and relational databases.</p>
+            <div class="service-tags">
+              <span class="tag">Python</span>
+              <span class="tag">C# / .NET</span>
+              <span class="tag">SQLite / SQL</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-microchip"></i></div>
+            <h3>Industrial Automation &amp; Data</h3>
+            <p>PLC programming (Siemens TIA Portal, Allen-Bradley), HMI/SCADA dashboards, Modbus/OPC-UA gateways, Python workflow automation, and high-throughput ETL data pipelines.</p>
+            <div class="service-tags">
+              <span class="tag">PLC / HMI</span>
+              <span class="tag">SCADA</span>
+              <span class="tag">ETL Bots</span>
+            </div>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-bag-shopping"></i></div>
+            <h3>E-Commerce, CMS &amp; UI Design</h3>
+            <p>Conversion-focused storefronts and business websites on Shopify, WordPress, or custom React/Next.js—backed by clean UI/UX design, payment setup, and responsive performance.</p>
+            <div class="service-tags">
+              <span class="tag">Shopify</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">UI / UX</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PORTFOLIO & REAL CASE STUDIES
+         ==================================================================== -->
+    <section class="section section-subtle" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Selected Work</span>
+          <h2 class="section-title">Real projects shipped by our team</h2>
+          <p class="section-subtitle">
+            Every system below comes directly from our developers' live deployments, GitHub repositories, and client engagements. Click any card for details and source links.
           </p>
+        </div>
 
-          <div class="est-addons-row">
-            <button type="button" class="est-addon-chip" onclick="toggleEstAddon(25000, 'Cloud Sync / Live Dashboard', this)">+ Cloud Dashboard</button>
-            <button type="button" class="est-addon-chip" onclick="toggleEstAddon(35000, 'Android Companion App', this)">+ Android App</button>
-            <button type="button" class="est-addon-chip" onclick="toggleEstAddon(15000, 'Multi-Terminal Sync', this)">+ Multi-Terminal</button>
-            <button type="button" class="est-addon-chip" onclick="toggleEstAddon(12000, 'Custom Brand Identity', this)">+ Branding Kit</button>
-          </div>
-
-          <div class="est-output-box">
-            <div>
-              <span style="font-family:var(--font-mono); font-size:0.65rem; color:var(--text-muted); text-transform:uppercase;">Estimated Investment</span>
-              <span class="est-price-val" id="estPriceDisplay">60,000 – 100,000 PKR</span>
+        <!-- Flagship Featured Case Studies -->
+        <div class="flagship-grid reveal">
+          <article class="flagship-card">
+            <div class="flagship-top">
+              <span class="tag tag-blue">Flagship &bull; Restaurant POS</span>
+              <span class="tag tag-green"><i class="fas fa-circle" style="font-size:0.45rem;"></i> Live in Production</span>
             </div>
-            <div style="text-align: right;">
-              <span style="font-family:var(--font-mono); font-size:0.65rem; color:var(--text-muted); text-transform:uppercase; display:block;">Est. Delivery</span>
-              <span class="est-time-val" id="estTimeDisplay"><i class="far fa-clock"></i> 2 – 4 Weeks</span>
+            <h3>Crave Station POS</h3>
+            <p>
+              End-to-end point of sale and restaurant management system for pizza and fast-food operations. Built to keep selling without internet and designed so it can be re-branded for any restaurant client.
+            </p>
+            <ul class="flagship-highlights">
+              <li><i class="fas fa-check"></i> Orders, bills &amp; kitchen display screen</li>
+              <li><i class="fas fa-check"></i> Recipe-based stock &amp; purchases</li>
+              <li><i class="fas fa-check"></i> Staff roles, shifts &amp; live phone dashboard</li>
+              <li><i class="fas fa-check"></i> Nightly encrypted backups &amp; print agent</li>
+            </ul>
+            <div class="service-tags" style="margin-bottom: 18px;">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">Offline-First</span>
             </div>
-          </div>
-
-          <a href="#" id="estWhatsappBtn" target="_blank" rel="noopener" class="btn-premium btn-primary" style="width: 100%; padding: 0.9rem;" data-cursor="LAUNCH_SPEC">
-            <i class="fab fa-whatsapp"></i>
-            <span>Launch This Blueprint on WhatsApp</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- COUNTERS SECTION -->
-    <section class="counters">
-      <div class="counters-grid">
-        <div class="spotlight-card counter-card reveal-on-scroll">
-          <div class="counter-icon"><i class="far fa-clock"></i></div>
-          <div class="counter-num-box"><span class="counter-number" data-target="13500">0</span><span>+</span></div>
-          <p>Working Hours</p>
-        </div>
-
-        <div class="spotlight-card counter-card reveal-on-scroll">
-          <div class="counter-icon"><i class="fas fa-gift"></i></div>
-          <div class="counter-num-box"><span class="counter-number" data-target="720">0</span><span>+</span></div>
-          <p>Completed Projects</p>
-        </div>
-
-        <div class="spotlight-card counter-card reveal-on-scroll">
-          <div class="counter-icon"><i class="fas fa-users"></i></div>
-          <div class="counter-num-box"><span class="counter-number" data-target="480">0</span><span>+</span></div>
-          <p>Happy Clients</p>
-        </div>
-
-        <div class="spotlight-card counter-card reveal-on-scroll">
-          <div class="counter-icon"><i class="fas fa-award"></i></div>
-          <div class="counter-num-box"><span class="counter-number" data-target="120">0</span><span>+</span></div>
-          <p>Awards Received</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT US SECTION -->
-    <section id="about">
-      <div class="about-grid">
-        <div class="about-visual reveal-on-scroll">
-          <div class="spotlight-card about-image-wrapper">
-            <div class="about-placeholder-art">
-              <div class="about-art-shape"></div>
-              <div class="about-art-overlay-card">
-                <h4>Creative Powerhouse</h4>
-                <p>Brainstorming great ideas, all the time</p>
+            <div class="flagship-meta">
+              <span class="owner-credit">Developer: <strong>Mudassir Afzal</strong></span>
+              <div class="card-links">
+                <a href="https://github.com/mudassirafzal00381/Crave-Station/" target="_blank" rel="noopener noreferrer" class="inline-link inline-link-muted">
+                  <i class="fab fa-github"></i> GitHub Repo
+                </a>
+                <a href="https://crave-station.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  Live Demo <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
               </div>
             </div>
-          </div>
+          </article>
+
+          <article class="flagship-card">
+            <div class="flagship-top">
+              <span class="tag tag-blue">Flagship &bull; Android Security</span>
+              <span class="tag tag-green"><i class="fas fa-circle" style="font-size:0.45rem;"></i> v2.0 Live Product</span>
+            </div>
+            <h3>Find My Phone — Anti-Theft &amp; GPS Recovery</h3>
+            <p>
+              Full-featured Android security suite engineered in Kotlin and 120Hz Jetpack Compose. Monitors emergency keywords across messaging apps and protects device power and quick settings from tampering.
+            </p>
+            <ul class="flagship-highlights">
+              <li><i class="fas fa-check"></i> Emergency siren with DND auto-override</li>
+              <li><i class="fas fa-check"></i> Parallel GPS &amp; Dual-SIM SMS recovery</li>
+              <li><i class="fas fa-check"></i> Power menu &amp; control panel lock guard</li>
+              <li><i class="fas fa-check"></i> SHA-256 PIN gate with Room &amp; Hilt</li>
+            </ul>
+            <div class="service-tags" style="margin-bottom: 18px;">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Jetpack Compose</span>
+              <span class="tag">Accessibility API</span>
+              <span class="tag">Hilt + Room</span>
+            </div>
+            <div class="flagship-meta">
+              <span class="owner-credit">Developer: <strong>Asad Irfan</strong></span>
+              <div class="card-links">
+                <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener noreferrer" class="inline-link inline-link-muted">
+                  <i class="fab fa-github"></i> GitHub Repo
+                </a>
+                <a href="https://asadirfan970.github.io/FindMyPhoneWebsite/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  Live Site &amp; APK <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
 
-        <div class="about-content reveal-on-scroll">
-          <span class="section-tag">About MetaBiz</span>
-          <h3>We Make Creativity Work For Your Brand!</h3>
-          <p>
-            Ours is a dedicated team of creatives brainstorming on revolutionary ideas, all the time. With custom digital expertise spanning across software architecture, advanced web engineering, and strategic graphic communication, we deliver innovative, tailor-made solutions built to guarantee market leadership.
+        <!-- Filter Controls -->
+        <div class="filter-bar">
+          <div class="filter-tabs" id="projectFilters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-tab active" data-filter="all">All Projects</button>
+            <button type="button" class="filter-tab" data-filter="web">Web &amp; Full-Stack</button>
+            <button type="button" class="filter-tab" data-filter="pos">POS &amp; Desktop</button>
+            <button type="button" class="filter-tab" data-filter="mobile">Mobile &amp; Security</button>
+            <button type="button" class="filter-tab" data-filter="automation">Automation &amp; Data</button>
+          </div>
+          <span class="filter-count" id="projectFilterCount">Showing 26 projects</span>
+        </div>
+
+        <!-- Dynamic Projects Grid -->
+        <div class="projects-grid" id="projectsGrid"></div>
+
+        <!-- Direct Developer Portfolios Strip -->
+        <div class="portfolios-banner reveal">
+          <div class="portfolios-banner-head">
+            <h3>Explore developer portfolios &amp; code</h3>
+            <p>Inspect full project histories, source code, and live demos directly.</p>
+          </div>
+          <div class="portfolio-links-grid">
+            <a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" rel="noopener noreferrer" class="portfolio-link-card">
+              <div class="plc-info">
+                <h4>Asad Irfan</h4>
+                <span>metabizsolutions.github.io/asadirfan</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square plc-arrow"></i>
+            </a>
+            <a href="https://github.com/mudassirafzal00381/Crave-Station/" target="_blank" rel="noopener noreferrer" class="portfolio-link-card">
+              <div class="plc-info">
+                <h4>Mudassir Afzal — Crave Station</h4>
+                <span>github.com/mudassirafzal00381/Crave-Station</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square plc-arrow"></i>
+            </a>
+            <a href="https://github.com/haseebahmad4102/" target="_blank" rel="noopener noreferrer" class="portfolio-link-card">
+              <div class="plc-info">
+                <h4>M. Haseeb — GitHub (13 repos)</h4>
+                <span>github.com/haseebahmad4102</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square plc-arrow"></i>
+            </a>
+            <a href="https://github.com/waseemfullstack88-prog" target="_blank" rel="noopener noreferrer" class="portfolio-link-card">
+              <div class="plc-info">
+                <h4>M. Waseem — GitHub (20 repos)</h4>
+                <span>github.com/waseemfullstack88-prog</span>
+              </div>
+              <i class="fas fa-arrow-up-right-from-square plc-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ENGINEERING PROCESS
+         ==================================================================== -->
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">How We Work</span>
+          <h2 class="section-title">A straightforward delivery process</h2>
+          <p class="section-subtitle">
+            Clear milestones, direct communication with the engineers writing your code, and no agency runaround.
           </p>
+        </div>
 
-          <div class="about-features">
-            <div class="spotlight-card about-feat-item">
-              <div class="about-feat-icon"><i class="fas fa-compass-drafting"></i></div>
-              <div class="about-feat-info">
-                <h5>Expert Designing</h5>
-                <p>Modern aesthetics aligned with functional user psychology.</p>
+        <div class="process-grid">
+          <article class="process-step reveal">
+            <span class="step-num">01</span>
+            <h3>Discovery &amp; Scope</h3>
+            <p>We review your workflow, required features, hardware or cloud needs, and agree on a clear timeline and fixed scope before work starts.</p>
+          </article>
+
+          <article class="process-step reveal">
+            <span class="step-num">02</span>
+            <h3>Architecture &amp; UI</h3>
+            <p>We plan the database schema, offline/online sync strategy, user roles, and clean interface layouts so everything feels simple for daily staff use.</p>
+          </article>
+
+          <article class="process-step reveal">
+            <span class="step-num">03</span>
+            <h3>Build &amp; Testing</h3>
+            <p>Iterative development with milestone demos, automated checks where applicable, real-device testing, and transparent progress updates on WhatsApp.</p>
+          </article>
+
+          <article class="process-step reveal">
+            <span class="step-num">04</span>
+            <h3>Launch &amp; Support</h3>
+            <p>Smooth deployment, team onboarding, backups configured, and ongoing maintenance so your system stays fast, secure, and dependable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TEAM SECTION
+         ==================================================================== -->
+    <section class="section section-subtle" id="team">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Our Team</span>
+          <h2 class="section-title">Meet the people behind MetaBiz</h2>
+          <p class="section-subtitle">
+            A focused team of engineers and partners collaborating directly with founders and business owners from kickoff to deployment.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <!-- 1. Arslan Munir (Business Partner) -->
+          <article class="team-card reveal">
+            <div class="team-photo-wrap">
+              <img src="./images/arslan sb.jpg" alt="Arslan Munir" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-head">
+                <h3>Arslan Munir</h3>
+                <span class="role-badge role-partner">Business Partner</span>
+              </div>
+              <p class="team-bio">Supports strategic partnerships, client relationships, and business operations across MetaBiz engagements.</p>
+              <div class="team-socials">
+                <span class="team-meta-note">MetaBiz Solutions Leadership</span>
               </div>
             </div>
+          </article>
 
-            <div class="spotlight-card about-feat-item">
-              <div class="about-feat-icon"><i class="fas fa-code"></i></div>
-              <div class="about-feat-info">
-                <h5>Robust Engineering</h5>
-                <p>Flawless web and custom software systems built for high performance.</p>
+          <!-- 2. Asad Irfan (Developer) -->
+          <article class="team-card reveal">
+            <div class="team-photo-wrap">
+              <img src="./images/pexels-andrea-piacquadio-845434.jpg" alt="Asad Irfan" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-head">
+                <h3>Asad Irfan</h3>
+                <span class="role-badge role-developer">Developer</span>
+              </div>
+              <p class="team-bio">Builds custom POS suites, Kotlin Android apps, Python/C# software automation, and PLC/HMI industrial systems.</p>
+              <a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" rel="noopener noreferrer" class="team-portfolio-btn">
+                <i class="fas fa-globe"></i> View Portfolio <i class="fas fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i>
+              </a>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/asad-irfan-b2294232b/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Asad Irfan LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/asad.irfan786/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Asad Irfan Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.fiverr.com/asadirfan999" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Asad Irfan Fiverr" title="Fiverr"><i class="fas fa-briefcase"></i></a>
+                <a href="https://www.upwork.com/freelancers/~0180014878919c06c4" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Asad Irfan Upwork" title="Upwork"><i class="fas fa-laptop-code"></i></a>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- SERVICES SECTION -->
-    <section id="services">
-      <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Elite Capability</span>
-        <h2 class="section-title">Innovative <span>Services</span></h2>
-        <p class="section-desc">We build high-quality digital solutions and products, helping brands accelerate scale with absolute visual distinction.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="spotlight-card service-card reveal-on-scroll" data-cursor="POS_SUITE">
-          <div class="service-icon-box"><i class="fas fa-cash-register"></i></div>
-          <h3>POS Systems</h3>
-          <p>Bespoke Point of Sale management software engineered specifically for high-efficiency Restaurants, Bakeries, Departmental Stores, and Pharmacies. Handles smart inventory tracking, rapid invoicing, recipes, and detailed analytics.</p>
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20Restaurant%20or%20Retail%20POS%20system!" target="_blank" rel="noopener" class="service-learn-more">Get Started <i class="fab fa-whatsapp"></i></a>
-        </div>
-
-        <div class="spotlight-card service-card reveal-on-scroll" data-cursor="MOBILE_APPS">
-          <div class="service-icon-box"><i class="fas fa-mobile-screen-button"></i></div>
-          <h3>Mobile Apps</h3>
-          <p>Advanced native and cross-platform mobile apps for iOS and Android. Engineered for maximum speed, security controls, and highly responsive tactile interactions built to streamline user acquisition.</p>
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20Mobile%20App%20project!" target="_blank" rel="noopener" class="service-learn-more">Get Started <i class="fab fa-whatsapp"></i></a>
-        </div>
-
-        <div class="spotlight-card service-card reveal-on-scroll" data-cursor="DESIGN_STUDIO">
-          <div class="service-icon-box"><i class="fas fa-bezier-curve"></i></div>
-          <h3>Graphic Designing</h3>
-          <p>Premium visual communications including strategic brand logos, cohesive web banner packages, custom high-end portrait illustrations, and total layout UI/UX alignment to command modern lead conversion.</p>
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20Graphic%20Designing,%20Logos,%20or%20Illustrations!" target="_blank" rel="noopener" class="service-learn-more">Get Started <i class="fab fa-whatsapp"></i></a>
-        </div>
-
-        <div class="spotlight-card service-card reveal-on-scroll" data-cursor="CMS_ECOMMERCE">
-          <div class="service-icon-box"><i class="fab fa-wordpress"></i></div>
-          <h3>WordPress &amp; Shopify</h3>
-          <p>Custom store setup, theme architecture, payment portals, and lead widgets. We construct high-converting Shopify e-stores and lightning-fast WordPress frameworks optimized for organic traffic scaling.</p>
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20WordPress%20or%20Shopify%20website!" target="_blank" rel="noopener" class="service-learn-more">Get Started <i class="fab fa-whatsapp"></i></a>
-        </div>
-
-        <div class="spotlight-card service-card reveal-on-scroll" data-cursor="CUSTOM_ERP">
-          <div class="service-icon-box"><i class="fas fa-gears"></i></div>
-          <h3>Customized Softwares</h3>
-          <p>Robust desktop, database, and cloud systems engineered in powerful Python and C#. Custom ERPs, smart data pipelines, and hardware interface controllers custom built to solve company workflows.</p>
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20custom%20software%20solutions!" target="_blank" rel="noopener" class="service-learn-more">Get Started <i class="fab fa-whatsapp"></i></a>
-        </div>
-
-        <div class="spotlight-card service-card reveal-on-scroll" data-cursor="WEB_ENGINEERING">
-          <div class="service-icon-box"><i class="fas fa-laptop-code"></i></div>
-          <h3>Web Development</h3>
-          <p>State-of-the-art front-end user experience paired with robust back-end systems. Lightweight corporate web assets optimized for immediate search ranking and absolute responsiveness across viewports.</p>
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20custom%20web%20design!" target="_blank" rel="noopener" class="service-learn-more">Get Started <i class="fab fa-whatsapp"></i></a>
-        </div>
-      </div>
-
-      <div class="spotlight-card service-talent-banner reveal-on-scroll">
-        <div class="service-talent-icon">
-          <i class="fas fa-user-tie"></i>
-        </div>
-        <div>
-          <h4 style="font-family: var(--font-display); color: var(--text-main); font-size: 1.2rem; margin-bottom: 4px;">Top-Notch Industry Talent</h4>
-          <p style="color: var(--text-muted); font-size: 0.92rem; margin: 0;">Our engineering team is composed of highly skilled, top-tier developers who hold a proven track record of elite-level ratings across international freelancing networks and industrial tech companies, guaranteeing ultimate technical execution.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PORTFOLIO / 11 CASE STUDIES SECTION -->
-    <section id="portfolio">
-      <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Proven Results</span>
-        <h2 class="section-title">Case Studies &amp; <span>Projects</span></h2>
-        <p class="section-desc">Tap any project card to inspect its technical specifications or launch a similar solution for your business.</p>
-      </div>
-
-      <div class="portfolio-filters reveal-on-scroll">
-        <button class="filter-btn active" data-filter="all">All Solutions (12)</button>
-        <button class="filter-btn" data-filter="software">Custom Software &amp; POS (5)</button>
-        <button class="filter-btn" data-filter="web">Web &amp; Mobile Apps (5)</button>
-        <button class="filter-btn" data-filter="graphics">Creative Design (2)</button>
-      </div>
-
-      <div class="portfolio-grid" id="portfolio-grid">
-        <!-- Project 1: Baloch Tools (Featured) -->
-        <div class="spotlight-card portfolio-card portfolio-card-featured" data-category="software" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box portfolio-img-featured">
-            <div class="portfolio-placeholder-icon" style="font-size: 4.2rem;"><i class="fas fa-screwdriver-wrench"></i></div>
-            <span class="portfolio-meta">Enterprise Desktop POS</span>
-            <div class="project-budget-badge">200,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4 style="font-size: 1.45rem;">Baloch Tools &amp; Welding POS: Desktop, Web &amp; Android</h4>
-            <p>An elite-grade inventory management and multi-user billing suite built with CustomTkinter and local database sync, extended with a real-time web dashboard and a native Kotlin Android app for tracking sales and stock from anywhere.</p>
-
-            <div class="portfolio-feature-list">
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Admin &amp; Cashier Permission System</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Real-time Barcode &amp; Search System</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Purchase vs Sale Profit Math</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> SQLite Local Database Engine</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Vendor ledger &amp; payment tracking</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Automatic &amp; OneDrive Cloud Backups</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Printable Invoices &amp; PDF reports</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Sales Staff tracking ("Sold By")</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Product Size, Weight &amp; Brand Track</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Low Stock Alerts &amp; Change Logs</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Offline local execution support</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Live Online Dashboard Website</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Real-Time Sales &amp; Stock Tracking Website</div>
-              <div><i class="fas fa-check-circle" style="color:var(--primary);"></i> Native Kotlin Android Mobile App</div>
+          <!-- 3. M. Haseeb (Developer) -->
+          <article class="team-card reveal">
+            <div class="team-photo-wrap">
+              <img src="./images/haseeb.jpg" alt="Muhammad Haseeb" loading="lazy">
             </div>
-
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">CustomTkinter</span>
-              <span class="portfolio-tag">Python GUI</span>
-              <span class="portfolio-tag">SQLite Database</span>
-              <span class="portfolio-tag">OneDrive API</span>
-              <span class="portfolio-tag">Web Dashboard</span>
-              <span class="portfolio-tag">Kotlin</span>
-              <span class="portfolio-tag">Android App</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 2: Gasoora Brothers -->
-        <div class="spotlight-card portfolio-card" data-category="software" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-pizza-slice"></i></div>
-            <span class="portfolio-meta">Dual POS Software</span>
-            <div class="project-budget-badge">60,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Gasoora Brothers Restaurant &amp; Bakery</h4>
-            <p>Designed and deployed two distinct, specialized POS software suites. Features custom recipe database mapping, KOT ticket management, sales ledger logging, and fast checkouts.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">C# Desktop</span>
-              <span class="portfolio-tag">Bakery POS</span>
-              <span class="portfolio-tag">KOT Routing</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 3: Shamim Autos -->
-        <div class="spotlight-card portfolio-card" data-category="software" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-car-rear"></i></div>
-            <span class="portfolio-meta">Custom POS Suite</span>
-            <div class="project-budget-badge">100,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Shamim Autos Spare Parts &amp; Ledger</h4>
-            <p>Highly customized parts inventory database with advanced serial tracking, supplier billing ledgers, vehicle category search, and cashier permission locks.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Python</span>
-              <span class="portfolio-tag">Autoparts DB</span>
-              <span class="portfolio-tag">Accounting</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 4: Desi Bite -->
-        <div class="spotlight-card portfolio-card" data-category="web" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-utensils"></i></div>
-            <span class="portfolio-meta">Local Networking App</span>
-            <div class="project-budget-badge">60,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Desi Bite Multi-Terminal Web System</h4>
-            <p>Web-based restaurant ordering and billing portal featuring local networking synchronization, multi-terminal cashier screens, kitchen order ticket (KOT) routing, and table billing status.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">NodeJS Backend</span>
-              <span class="portfolio-tag">Local Network Sync</span>
-              <span class="portfolio-tag">KOT Routing</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5: Android Firebase App -->
-        <div class="spotlight-card portfolio-card" data-category="web" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fab fa-android"></i></div>
-            <span class="portfolio-meta">Android Mobile App</span>
-            <div class="project-budget-badge">50,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Android Application with Real-Time Database</h4>
-            <p>Mobile solution featuring Firebase real-time database sync, offline data caching, user authentication controls, push alerts, and direct WhatsApp consult integrations.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Kotlin</span>
-              <span class="portfolio-tag">Firebase DB</span>
-              <span class="portfolio-tag">Live Sync</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 5b: Find My Phone Anti-Theft Suite -->
-        <div class="spotlight-card portfolio-card" data-category="web" data-live-url="https://asadirfan970.github.io/FindMyPhoneWebsite/" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon" style="color:var(--emerald);"><i class="fas fa-shield-halved"></i></div>
-            <span class="portfolio-meta">Android Security App</span>
-            <div class="project-budget-badge">v2.0 Live Product</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Find My Phone — Anti-Theft &amp; GPS Recovery</h4>
-            <p>120Hz Jetpack Compose Android security suite featuring all-app keyword alarms (DND auto-off), parallel GPS + Dual-SIM SMS recovery, and Lock Screen Control Panel &amp; Power Menu Guard.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Kotlin 120Hz</span>
-              <span class="portfolio-tag">Accessibility Guard</span>
-              <span class="portfolio-tag">Dual-SIM SMS</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 6: Shopify Storefront -->
-        <div class="spotlight-card portfolio-card" data-category="web" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fab fa-shopify"></i></div>
-            <span class="portfolio-meta">eCommerce Store</span>
-            <div class="project-budget-badge">30,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Elite Shopify E-Commerce Storefront</h4>
-            <p>Optimized Shopify setup with custom layouts, payment integrations, visual collections design, smart cart upsells, and responsive theme configurations.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Shopify Liquid</span>
-              <span class="portfolio-tag">eCommerce UI</span>
-              <span class="portfolio-tag">Payment Setup</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 7: WordPress Website -->
-        <div class="spotlight-card portfolio-card" data-category="web" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fab fa-wordpress"></i></div>
-            <span class="portfolio-meta">Corporate Website</span>
-            <div class="project-budget-badge">30,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>WordPress Corporate Platform</h4>
-            <p>Highly optimized, clean WordPress platform built with custom widgets, contact pages, SEO optimization, and lightning-fast loading speeds across devices.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">WordPress API</span>
-              <span class="portfolio-tag">Elementor Pro</span>
-              <span class="portfolio-tag">SEO Optimized</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 8: Pharmacy POS -->
-        <div class="spotlight-card portfolio-card" data-category="software" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-prescription-bottle-medical"></i></div>
-            <span class="portfolio-meta">Medical POS</span>
-            <div class="project-budget-badge">70,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Al-Shifa Pharmacy Ledger &amp; POS</h4>
-            <p>Specialized medical store POS tracking drug batch codes, automatic expiry notifications, search by salt/formula name, and vendor supply management logs.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">C# Desktop</span>
-              <span class="portfolio-tag">Pharmacy POS</span>
-              <span class="portfolio-tag">Expiry Alert</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 9: Medina Supermarket Suite -->
-        <div class="spotlight-card portfolio-card" data-category="software" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-basket-shopping"></i></div>
-            <span class="portfolio-meta">Retail POS Suite</span>
-            <div class="project-budget-badge">150,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Medina Supermarket Retail POS System</h4>
-            <p>Enterprise retail checkout system supporting multi-terminal lane sync, real-time product search, barcode generation, daily profit reporting, and shift logging.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Python GUI</span>
-              <span class="portfolio-tag">Multi-Terminal Sync</span>
-              <span class="portfolio-tag">SQL Server</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 10: Baloch Tools UI Mockup -->
-        <div class="spotlight-card portfolio-card" data-category="graphics" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-object-group"></i></div>
-            <span class="portfolio-meta">UI/UX Design</span>
-            <div class="project-budget-badge">15,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Baloch Tools Mobile UI/UX Design</h4>
-            <p>Complete interface redesign and Figma prototyping for the Baloch Tools mobile companion application. Focuses on user-centric layouts and HSL glowing accents.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Figma Pro</span>
-              <span class="portfolio-tag">UX Prototyping</span>
-              <span class="portfolio-tag">Brand Identity</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Project 11: Gasoora Identity Kit -->
-        <div class="spotlight-card portfolio-card" data-category="graphics" onclick="openCaseModal(this)" data-cursor="INSPECT_CASE">
-          <div class="portfolio-img-box">
-            <div class="portfolio-placeholder-icon"><i class="fas fa-palette"></i></div>
-            <span class="portfolio-meta">Brand Identity</span>
-            <div class="project-budget-badge">20,000 PKR Budget</div>
-          </div>
-          <div class="portfolio-info">
-            <h4>Gasoora Brothers Visual Branding Kit</h4>
-            <p>Designed cohesive visual branding including high-end logos, custom packaging vector templates, menus, staff uniforms, and digital banners.</p>
-            <div class="portfolio-tag-list">
-              <span class="portfolio-tag">Adobe Illustrator</span>
-              <span class="portfolio-tag">Vector Kit</span>
-              <span class="portfolio-tag">Vector Illustration</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS SECTION (ALL 20 REVIEWS) -->
-    <section id="testimonials">
-      <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Client Voices</span>
-        <h2 class="section-title">Satisfied <span>Clients (20)</span></h2>
-        <p class="section-desc">Filter feedback by specialist department or swipe through real client reviews.</p>
-      </div>
-
-      <div class="testimonial-filter-bar reveal-on-scroll">
-        <button class="testi-chip active" onclick="filterTestimonials('all', this)">All 20 Reviews</button>
-        <button class="testi-chip" onclick="filterTestimonials('asad', this)">POS &amp; Software (Asad Irfan)</button>
-        <button class="testi-chip" onclick="filterTestimonials('web', this)">Shopify &amp; WordPress (Haseeb &amp; Mudassir)</button>
-        <button class="testi-chip" onclick="filterTestimonials('waseem', this)">Digital Marketing (M. Waseem)</button>
-        <button class="testi-chip" onclick="filterTestimonials('babar', this)">Brand &amp; Design (Babar Ali)</button>
-      </div>
-
-      <div class="testimonials-container reveal-on-scroll">
-        <div class="spotlight-card testimonial-slider" id="testimonialSlider">
-          <div class="testimonial-track" id="testimonial-track"></div>
-        </div>
-
-        <div class="slider-controls">
-          <button class="slider-arrow" id="slide-prev" aria-label="Previous Review" data-cursor="PREV"><i class="fas fa-arrow-left"></i></button>
-          <span class="slider-counter-pill" id="sliderCounterPill">1 / 20</span>
-          <button class="slider-arrow" id="slide-next" aria-label="Next Review" data-cursor="NEXT"><i class="fas fa-arrow-right"></i></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TEAM SECTION (ALL 6 SPECIALISTS) -->
-    <section id="team">
-      <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Industry Experts</span>
-        <h2 class="section-title">Meet Our <span>Team</span></h2>
-        <p class="section-desc">A highly specialized circle of creatives, engineers, and brand builders dedicated to your exponential scaling.</p>
-      </div>
-
-      <div class="team-grid">
-        <!-- 1. Arslan Munir -->
-        <div class="spotlight-card team-card reveal-on-scroll">
-          <div class="team-img-box">
-            <img src="./images/arslan sb.jpg" alt="Arslan Munir" onerror="this.src='https://placehold.co/400x400/101829/00d2ff?text=Arslan+Munir'">
-          </div>
-          <div class="team-info">
-            <h3>Arslan Munir</h3>
-            <span>Business Partner</span>
-          </div>
-          <div class="team-social-bar">
-            <a href="#" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          </div>
-        </div>
-
-        <!-- 2. Asad Irfan -->
-        <div class="spotlight-card team-card reveal-on-scroll">
-          <div class="team-img-box">
-            <img src="./images/pexels-andrea-piacquadio-845434.jpg" alt="Asad Irfan" onerror="this.src='https://placehold.co/400x400/101829/00d2ff?text=Asad+Irfan'">
-          </div>
-          <div class="team-info">
-            <h3>Asad Irfan</h3>
-            <span>CEO</span>
-          </div>
-          <div class="team-social-bar">
-            <a href="https://www.facebook.com/asad.irfan786/" target="_blank" rel="noopener" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/asad-irfan-b2294232b/" target="_blank" rel="noopener" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" rel="noopener" class="social-btn" title="Portfolio"><i class="fas fa-globe"></i></a>
-            <a href="https://www.fiverr.com/asadirfan999" target="_blank" rel="noopener" class="social-btn" title="Fiverr"><i class="fas fa-briefcase"></i></a>
-            <a href="https://www.upwork.com/freelancers/~0180014878919c06c4" target="_blank" rel="noopener" class="social-btn" title="Upwork"><i class="fas fa-laptop-code"></i></a>
-          </div>
-        </div>
-
-        <!-- 3. M. Haseeb -->
-        <div class="spotlight-card team-card reveal-on-scroll">
-          <div class="team-img-box">
-            <img src="./images/haseeb.jpg" alt="Muhammad Haseeb" onerror="this.src='https://placehold.co/400x400/101829/00d2ff?text=M.+Haseeb'">
-          </div>
-          <div class="team-info">
-            <h3>M. Haseeb</h3>
-            <span>Senior Developer</span>
-          </div>
-          <div class="team-social-bar">
-            <a href="https://www.facebook.com/profile.php?id=100078382171788&mibextid=ZbWKwL" target="_blank" rel="noopener" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/muhammad-haseeb-63ab5532b/" target="_blank" rel="noopener" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.fiverr.com/muhammadhase365" target="_blank" rel="noopener" class="social-btn" title="Fiverr"><i class="fas fa-briefcase"></i></a>
-            <a href="https://www.upwork.com/freelancers/~01787bee2d35372992?mp_source=share" target="_blank" rel="noopener" class="social-btn" title="Upwork"><i class="fas fa-laptop-code"></i></a>
-          </div>
-        </div>
-
-        <!-- 4. M. Waseem -->
-        <div class="spotlight-card team-card reveal-on-scroll">
-          <div class="team-img-box">
-            <img src="./images/waseem.jpg" alt="Muhammad Waseem" onerror="this.src='https://placehold.co/400x400/101829/00d2ff?text=M.+Waseem'">
-          </div>
-          <div class="team-info">
-            <h3>M. Waseem</h3>
-            <span>Digital Marketer</span>
-          </div>
-          <div class="team-social-bar">
-            <a href="https://www.facebook.com/m.waseembhutta.723" target="_blank" rel="noopener" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/waseem-bhutta-4884a2311?utm_source=share" target="_blank" rel="noopener" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.fiverr.com/waseem0039/" target="_blank" rel="noopener" class="social-btn" title="Fiverr"><i class="fas fa-briefcase"></i></a>
-            <a href="https://www.upwork.com/freelancers/~0154a6eb38dae99282" target="_blank" rel="noopener" class="social-btn" title="Upwork"><i class="fas fa-laptop-code"></i></a>
-          </div>
-        </div>
-
-        <!-- 5. Babar Ali -->
-        <div class="spotlight-card team-card reveal-on-scroll">
-          <div class="team-img-box">
-            <img src="./images/pexels-hussein-altameemi-2776353.png" alt="Babar Ali" onerror="this.src='https://placehold.co/400x400/101829/00d2ff?text=Babar+Ali'">
-          </div>
-          <div class="team-info">
-            <h3>Babar Ali</h3>
-            <span>Full Stack Developer</span>
-          </div>
-          <div class="team-social-bar">
-            <a href="https://www.facebook.com/mbabar.ashraf?mibextid=ZbWKwL" target="_blank" rel="noopener" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/babar-ali-085741330" target="_blank" rel="noopener" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.fiverr.com/bablu560" target="_blank" rel="noopener" class="social-btn" title="Fiverr"><i class="fas fa-briefcase"></i></a>
-            <a href="https://www.upwork.com/freelancers/~0115c5754eb03c3d8d" target="_blank" rel="noopener" class="social-btn" title="Upwork"><i class="fas fa-laptop-code"></i></a>
-          </div>
-        </div>
-
-        <!-- 6. Mudassir Afzal -->
-        <div class="spotlight-card team-card reveal-on-scroll">
-          <div class="team-img-box">
-            <img src="./images/pexels-andrea-piacquadio-745136.jpg" alt="Mudassir Afzal" onerror="this.src='https://placehold.co/400x400/101829/00d2ff?text=M.+Afzal'">
-          </div>
-          <div class="team-info">
-            <h3>Mudassir Afzal</h3>
-            <span>Web Designer</span>
-          </div>
-          <div class="team-social-bar">
-            <a href="https://www.facebook.com/profile.php?id=100087445082812&mibextid=JRoKGi" target="_blank" rel="noopener" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="https://www.linkedin.com/in/mudassir-afzal-6792ba25a" target="_blank" rel="noopener" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://www.fiverr.com/mudassir3810w" target="_blank" rel="noopener" class="social-btn" title="Fiverr"><i class="fas fa-briefcase"></i></a>
-            <a href="https://www.upwork.com/freelancers/~017cec45b03a0b95a1" target="_blank" rel="noopener" class="social-btn" title="Upwork"><i class="fas fa-laptop-code"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ ACCORDION SECTION -->
-    <section id="faq">
-      <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Got Questions?</span>
-        <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
-        <p class="section-desc">Clear, helpful answers to common inquiries about working with MetaBiz Solutions.</p>
-      </div>
-
-      <div class="faq-container reveal-on-scroll">
-        <div class="spotlight-card faq-item">
-          <div class="faq-header" data-cursor="TOGGLE_FAQ">
-            <h3>What services does MetaBiz offer?</h3>
-            <div class="faq-icon"><i class="fas fa-plus"></i></div>
-          </div>
-          <div class="faq-body">
-            <div class="faq-content">
-              <p>At MetaBiz, we specialize in high-impact Web Development, premium CMS/WordPress/Shopify platforms, custom desktop software architectures built in Python and C#, and cohesive creative designs including brand identities and full UI/UX visuals.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="spotlight-card faq-item">
-          <div class="faq-header" data-cursor="TOGGLE_FAQ">
-            <h3>How long does it take to complete a web development project?</h3>
-            <div class="faq-icon"><i class="fas fa-plus"></i></div>
-          </div>
-          <div class="faq-body">
-            <div class="faq-content">
-              <p>Timeline depends heavily on scope. Standard optimized web pages take between 2 to 4 weeks, whereas custom software integrations or large-scale digital platforms can take 4 to 8 weeks. We always present a firm delivery timeline during our discovery call.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="spotlight-card faq-item">
-          <div class="faq-header" data-cursor="TOGGLE_FAQ">
-            <h3>Do you offer ongoing support after project completion?</h3>
-            <div class="faq-icon"><i class="fas fa-plus"></i></div>
-          </div>
-          <div class="faq-body">
-            <div class="faq-content">
-              <p>Absolutely. We prioritize long-term partnerships. MetaBiz provides comprehensive ongoing support, periodic version maintenance, visual refreshes, and security audits to keep your systems running at peak capability.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="spotlight-card faq-item">
-          <div class="faq-header" data-cursor="TOGGLE_FAQ">
-            <h3>Can I request custom features for my web or software project?</h3>
-            <div class="faq-icon"><i class="fas fa-plus"></i></div>
-          </div>
-          <div class="faq-body">
-            <div class="faq-content">
-              <p>Yes. Custom features are our core competency. We build tailormade business pipelines, automation systems, database structures, and distinct visual components built exactly around your specific operational processes.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="spotlight-card faq-item">
-          <div class="faq-header" data-cursor="TOGGLE_FAQ">
-            <h3>When and how do I pay?</h3>
-            <div class="faq-icon"><i class="fas fa-plus"></i></div>
-          </div>
-          <div class="faq-body">
-            <div class="faq-content">
-              <p>For all projects, a <strong>30-50% advance payment</strong> is required at the start to mobilize design and developer resources. The remaining amount is structured based on key project milestones or paid upon final successful delivery. We accept direct Bank Transfers, EasyPaisa, or JazzCash for your convenience.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT & MAP SECTION -->
-    <section id="contact">
-      <div class="section-header reveal-on-scroll">
-        <span class="section-tag">Let's Connect</span>
-        <h2 class="section-title">Get In <span>Touch</span></h2>
-        <p class="section-desc">We would love to discuss your project goals. Send us a message and receive a custom tactical solution outline.</p>
-      </div>
-
-      <div class="contact-grid reveal-on-scroll">
-        <div class="spotlight-card contact-info-panel">
-          <div>
-            <h3 style="font-family:var(--font-display); font-size: 1.75rem; color: var(--text-main); margin-bottom: 12px;">Contact Information</h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem;">Have questions or want to kickstart your project immediately? Reach out through any of our channels.</p>
-          </div>
-
-          <div class="contact-info-list">
-            <div class="contact-info-item">
-              <div class="contact-icon"><i class="fas fa-phone-volume"></i></div>
-              <div class="contact-text">
-                <h5>Direct Call</h5>
-                <p>+92 322 6527520</p>
+            <div class="team-body">
+              <div class="team-head">
+                <h3>M. Haseeb</h3>
+                <span class="role-badge role-developer">Developer</span>
+              </div>
+              <p class="team-bio">Builds bilingual offline POS apps, Kotlin Android tools (Guardian, Calorie Coach), and PHP/MySQL platforms like MedLab Pro.</p>
+              <a href="https://github.com/haseebahmad4102/" target="_blank" rel="noopener noreferrer" class="team-portfolio-btn">
+                <i class="fab fa-github"></i> View Portfolio <i class="fas fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i>
+              </a>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/muhammad-haseeb-63ab5532b/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Haseeb LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=100078382171788&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Haseeb Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.fiverr.com/muhammadhase365" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Haseeb Fiverr" title="Fiverr"><i class="fas fa-briefcase"></i></a>
+                <a href="https://www.upwork.com/freelancers/~01787bee2d35372992?mp_source=share" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Haseeb Upwork" title="Upwork"><i class="fas fa-laptop-code"></i></a>
               </div>
             </div>
+          </article>
 
-            <div class="contact-info-item">
-              <div class="contact-icon"><i class="fas fa-envelope-open-text"></i></div>
-              <div class="contact-text">
-                <h5>Email Address</h5>
-                <p>metabizsol@gmail.com</p>
+          <!-- 4. M. Waseem (Developer) -->
+          <article class="team-card reveal">
+            <div class="team-photo-wrap">
+              <img src="./images/waseem.jpg" alt="Muhammad Waseem" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-head">
+                <h3>M. Waseem</h3>
+                <span class="role-badge role-developer">Developer</span>
+              </div>
+              <p class="team-bio">Ships full-stack platforms including NexMart, TeamTalk, BloodConnect, College LMS, and Python/SQLite business tools.</p>
+              <a href="https://github.com/waseemfullstack88-prog" target="_blank" rel="noopener noreferrer" class="team-portfolio-btn">
+                <i class="fab fa-github"></i> View Portfolio <i class="fas fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i>
+              </a>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/waseem-bhutta-4884a2311?utm_source=share" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Waseem LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/m.waseembhutta.723" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Waseem Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.fiverr.com/waseem0039/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Waseem Fiverr" title="Fiverr"><i class="fas fa-briefcase"></i></a>
+                <a href="https://www.upwork.com/freelancers/~0154a6eb38dae99282" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="M. Waseem Upwork" title="Upwork"><i class="fas fa-laptop-code"></i></a>
               </div>
             </div>
+          </article>
 
-            <div class="contact-info-item">
-              <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
-              <div class="contact-text">
-                <h5>Headquarters</h5>
-                <p>Muzaffargarh, Punjab, Pakistan</p>
+          <!-- 5. Babar Ali (Developer) -->
+          <article class="team-card reveal">
+            <div class="team-photo-wrap">
+              <img src="./images/pexels-hussein-altameemi-2776353.png" alt="Babar Ali" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-head">
+                <h3>Babar Ali</h3>
+                <span class="role-badge role-developer">Developer</span>
+              </div>
+              <p class="team-bio">Contributes full-stack software development along with brand identity visuals, packaging, and polished UI assets.</p>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/babar-ali-085741330" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Babar Ali LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/mbabar.ashraf?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Babar Ali Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.fiverr.com/bablu560" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Babar Ali Fiverr" title="Fiverr"><i class="fas fa-briefcase"></i></a>
+                <a href="https://www.upwork.com/freelancers/~0115c5754eb03c3d8d" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Babar Ali Upwork" title="Upwork"><i class="fas fa-laptop-code"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Mudassir Afzal (Developer) -->
+          <article class="team-card reveal">
+            <div class="team-photo-wrap">
+              <img src="./images/pexels-andrea-piacquadio-745136.jpg" alt="Mudassir Afzal" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-head">
+                <h3>Mudassir Afzal</h3>
+                <span class="role-badge role-developer">Developer</span>
+              </div>
+              <p class="team-bio">Created Crave Station POS, Shamim Autos Website, Dogar Sajji RMS, Edan Crust Pizza, and LeadScout AI.</p>
+              <a href="https://github.com/mudassirafzal00381/Crave-Station/" target="_blank" rel="noopener noreferrer" class="team-portfolio-btn">
+                <i class="fab fa-github"></i> View Portfolio <i class="fas fa-arrow-up-right-from-square" style="font-size:0.72rem;"></i>
+              </a>
+              <div class="team-socials">
+                <a href="https://www.linkedin.com/in/mudassir-afzal-6792ba25a" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Mudassir Afzal LinkedIn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=100087445082812&mibextid=JRoKGi" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Mudassir Afzal Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.fiverr.com/mudassir3810w" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Mudassir Afzal Fiverr" title="Fiverr"><i class="fas fa-briefcase"></i></a>
+                <a href="https://www.upwork.com/freelancers/~017cec45b03a0b95a1" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Mudassir Afzal Upwork" title="Upwork"><i class="fas fa-laptop-code"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CLIENT TESTIMONIALS (ALL 20)
+         ==================================================================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Client Feedback</span>
+          <h2 class="section-title">Trusted by 20+ reviewed clients</h2>
+          <p class="section-subtitle">
+            Browse feedback across our custom POS systems, web platforms, growth campaigns, and brand design work.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-tabs" id="reviewFilters" role="group" aria-label="Filter client reviews">
+            <button type="button" class="filter-tab active" data-filter="all">All Reviews (20)</button>
+            <button type="button" class="filter-tab" data-filter="pos">POS &amp; Software</button>
+            <button type="button" class="filter-tab" data-filter="web">Web &amp; E-Commerce</button>
+            <button type="button" class="filter-tab" data-filter="growth">Marketing &amp; SEO</button>
+            <button type="button" class="filter-tab" data-filter="design">Brand &amp; Design</button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <div class="reviews-pagination">
+          <button type="button" class="btn btn-outline btn-sm" id="reviewsPrev">
+            <i class="fas fa-arrow-left"></i> Previous
+          </button>
+          <span class="page-info" id="reviewsPageInfo">Page 1 of 4</span>
+          <button type="button" class="btn btn-outline btn-sm" id="reviewsNext">
+            Next <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAQ SECTION
+         ==================================================================== -->
+    <section class="section section-subtle" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section-title">Frequently asked questions</h2>
+          <p class="section-subtitle">
+            Straightforward answers on how we scope, build, price, and support software projects.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>What kind of software does MetaBiz Solutions build?</span>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer" style="max-height: 200px;">
+              <div class="faq-answer-inner">
+                We build custom POS systems (restaurant, bakery, pharmacy, retail), full-stack web applications (React, Next.js, Node.js, Laravel), Android and PWA mobile apps, desktop business software (Python, C#), Shopify and WordPress stores, and industrial PLC/HMI automation platforms.
               </div>
             </div>
           </div>
 
-          <div>
-            <h4 style="font-size: 0.8rem; font-family:var(--font-mono); color: var(--text-muted); text-transform:uppercase; margin-bottom: 12px;">Connect on Social Networks</h4>
-            <div style="display:flex; gap:10px;">
-              <a href="https://www.facebook.com/profile.php?id=61566539397691" target="_blank" rel="noopener" class="social-btn"><i class="fab fa-facebook-f"></i></a>
-              <a href="https://wa.me/923226527520" target="_blank" rel="noopener" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How long does a typical project take?</span>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Timelines depend on scope. Focused business websites or storefronts typically take 2 to 4 weeks, while custom POS suites, multi-role web platforms, or mobile apps usually take 4 to 8 weeks. We confirm a clear schedule before work begins.
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="spotlight-card contact-form-panel" style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap: 1.5rem;">
-          <div style="width: 72px; height: 72px; border-radius: 50%; background: rgba(37, 211, 102, 0.12); border: 2px solid #25d366; color: #25d366; display: flex; align-items: center; justify-content: center; font-size: 2.2rem;">
-            <i class="fab fa-whatsapp"></i>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can your software work offline or across multiple branches?</span>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. Systems like Crave Station POS and Baloch Tools POS are built offline-first so billing continues without internet, syncing automatically with cloud dashboards, mobile apps, and encrypted backups when connectivity returns.
+              </div>
+            </div>
           </div>
-          <div>
-            <h3 style="font-family:var(--font-display); font-size: 1.75rem; color: var(--text-main); margin-bottom: 10px;">Direct WhatsApp Consultation</h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 440px;">Skip long form-filling! Chat directly with our CEO and Senior Developers on WhatsApp for an instant project feasibility review and custom pricing quote.</p>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do you offer post-launch support and maintenance?</span>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes. We provide ongoing maintenance, bug fixes, feature upgrades, backup checks, and staff onboarding so your software stays dependable as your business grows.
+              </div>
+            </div>
           </div>
 
-          <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20am%20interested%20in%20a%20digital%20consultation%20for%20my%20business!" target="_blank" rel="noopener" class="btn-premium btn-primary" style="width: 100%; padding: 1.1rem; font-size: 1rem;" data-cursor="START_CHAT">
-            <i class="fab fa-whatsapp fa-lg"></i> Start Live Consultation
-          </a>
-
-          <div style="border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; width: 100%;">
-            <span style="font-family:var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 10px;">Consult Specifically For:</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;">
-              <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20Restaurant%20or%20Retail%20POS%20system!" target="_blank" rel="noopener" class="portfolio-tag" style="text-decoration: none;"><i class="fas fa-cash-register"></i> POS Systems</a>
-              <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20Mobile%20App%20project!" target="_blank" rel="noopener" class="portfolio-tag" style="text-decoration: none;"><i class="fas fa-mobile-screen-button"></i> Mobile Apps</a>
-              <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20a%20WordPress%20or%20Shopify%20website!" target="_blank" rel="noopener" class="portfolio-tag" style="text-decoration: none;"><i class="fab fa-wordpress"></i> CMS Sites</a>
-              <a href="https://wa.me/923226527520?text=Hello%20MetaBiz,%20I%20would%20like%20to%20consult%20about%20custom%20software%20solutions!" target="_blank" rel="noopener" class="portfolio-tag" style="text-decoration: none;"><i class="fas fa-gears"></i> Custom Software</a>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How do payments and milestones work?</span>
+              <span class="faq-icon"><i class="fas fa-plus"></i></span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Projects typically start with a 30–50% advance to kick off architecture and development, with the remaining balance tied to agreed milestones and final handover. We accept Bank Transfers, EasyPaisa, and JazzCash.
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="map-section reveal-on-scroll">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d104919.41213288592!2d71.1471983!3d30.0715393!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393ad7ff9924fa15%3A0x1d3c394f0b111a2a!2sMuzaffargarh%2C%20Punjab%2C%20Pakistan!5e0!3m2!1sen!2s!4v1696679358145!5m2!1sen!2s" allowfullscreen="" loading="lazy" title="MetaBiz Muzaffargarh Headquarters Map"></iframe>
+    <!-- ====================================================================
+         CONTACT & PROJECT INQUIRY SECTION
+         ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 class="section-title">Start a conversation with our team</h2>
+          <p class="section-subtitle">
+            Share what you are looking to build and connect directly with our developers on WhatsApp or email for a realistic scope and quote.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Information -->
+          <div class="contact-card reveal">
+            <h3>Get in touch</h3>
+            <p>Available for custom software projects worldwide and on-site retail/industrial consultations in Pakistan.</p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-row-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <span class="contact-row-label">Phone &amp; WhatsApp</span>
+                  <a href="tel:+923226527520" class="contact-row-value">+92 322 6527520</a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <span class="contact-row-label">Email</span>
+                  <a href="mailto:metabizsol@gmail.com" class="contact-row-value">metabizsol@gmail.com</a>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><i class="fas fa-location-dot"></i></div>
+                <div>
+                  <span class="contact-row-label">Location</span>
+                  <span class="contact-row-value">Muzaffargarh, Punjab, Pakistan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="team-socials" style="padding-top:16px;">
+              <a href="https://wa.me/923226527520" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a href="https://www.facebook.com/profile.php?id=61566539397691" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            </div>
+
+            <div class="location-card">
+              <div class="location-pin-wrap" aria-hidden="true">
+                <i class="fas fa-location-dot"></i>
+              </div>
+              <div class="location-card-body">
+                <h4>Muzaffargarh, Punjab, Pakistan</h4>
+                <p>Working remotely with clients worldwide &amp; on-site across Pakistan.</p>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Muzaffargarh%2C+Punjab%2C+Pakistan" target="_blank" rel="noopener noreferrer" class="inline-link">
+                  Open in Google Maps <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Project Brief Form -->
+          <div class="contact-card reveal">
+            <h3>Request a project quote</h3>
+            <p>Choose your project type and add a short brief—we'll open a pre-filled WhatsApp message or email ready to send.</p>
+
+            <form id="inquiryForm">
+              <div class="form-group">
+                <label class="form-label">What are we building?</label>
+                <div class="service-chips" role="group" aria-label="Project type">
+                  <button type="button" class="service-chip selected" data-service="POS System">POS System</button>
+                  <button type="button" class="service-chip" data-service="Web Application">Web App</button>
+                  <button type="button" class="service-chip" data-service="Mobile App">Mobile App</button>
+                  <button type="button" class="service-chip" data-service="Desktop / ERP Software">Desktop / ERP</button>
+                  <button type="button" class="service-chip" data-service="PLC / Automation">PLC / Automation</button>
+                  <button type="button" class="service-chip" data-service="Shopify / WordPress">E-Commerce / CMS</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="inqName">Your name</label>
+                  <input type="text" id="inqName" class="form-control" placeholder="e.g. Tariq Mahmoud">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="inqContact">Phone or email</label>
+                  <input type="text" id="inqContact" class="form-control" placeholder="+92 300 0000000">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="inqDetails">Brief description</label>
+                <textarea id="inqDetails" class="form-control" placeholder="Tell us about your business, key features, number of branches/users, or target launch date..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-whatsapp btn-lg">
+                  <i class="fab fa-whatsapp"></i> Send on WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="emailInquiryBtn">
+                  <i class="fas fa-envelope"></i> Send via Email
+                </button>
+              </div>
+              <p class="form-hint">No account required. Messages go directly to our core team.</p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a href="#home" class="logo">
-          <img src="./images/image.png" alt="MetaBiz Logo" onerror="this.src='https://placehold.co/100x100/0a0f1d/00d2ff?text=MB'">
-          <span class="logo-text">MetaBiz</span>
-        </a>
-        <p style="color:var(--text-muted); margin: 1rem 0; font-size:0.9rem;">We combine design brilliance, robust coding architectures, and digital scaling blueprints to forge market leaders.</p>
-        <div style="display:flex; gap:10px;">
-          <a href="https://www.facebook.com/profile.php?id=61566539397691" target="_blank" rel="noopener" class="social-btn"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://wa.me/923226527520" target="_blank" rel="noopener" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand" aria-label="MetaBiz Solutions Home">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="mbLeftF" x1="2" y1="8" x2="19" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3B82F6"/>
+                  <stop offset="1" stop-color="#1E3A8A"/>
+                </linearGradient>
+                <linearGradient id="mbRightF" x1="21" y1="6" x2="38" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1E3A8A"/>
+                  <stop offset="1" stop-color="#22D3EE"/>
+                </linearGradient>
+              </defs>
+              <path d="M4 13.5L11.5 9L19 14.5V33L14.5 30.2V17.4L11.5 22.8L8.5 17.4V26.6L4 23.8V13.5Z" fill="url(#mbLeftF)"/>
+              <path d="M21 6.5L36.5 14L29.5 20L37 25.5L21 34.5V6.5ZM25.5 13.8V18.2L30.2 15.8L25.5 13.8ZM25.5 22.6V27.2L30.8 24.4L25.5 22.6Z" fill="url(#mbRightF)" fill-rule="evenodd" clip-rule="evenodd"/>
+            </svg>
+            <span class="brand-wordmark">MetaBiz <span>Solutions</span></span>
+          </a>
+          <p>Custom software engineering, point-of-sale platforms, web &amp; mobile applications, and industrial automation built to last.</p>
+          <div class="footer-socials">
+            <a href="https://wa.me/923226527520" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61566539397691" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Selected Work</a></li>
+            <li><a href="#process">Process</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#testimonials">Client Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Portfolios</h4>
+          <ul>
+            <li><a href="https://metabizsolutions.github.io/asadirfan/" target="_blank" rel="noopener noreferrer">Asad Irfan Portfolio</a></li>
+            <li><a href="https://github.com/haseebahmad4102/" target="_blank" rel="noopener noreferrer">M. Haseeb — GitHub</a></li>
+            <li><a href="https://github.com/mudassirafzal00381/Crave-Station/" target="_blank" rel="noopener noreferrer">Mudassir Afzal — Crave Station</a></li>
+            <li><a href="https://github.com/waseemfullstack88-prog" target="_blank" rel="noopener noreferrer">M. Waseem — GitHub</a></li>
+            <li><a href="https://asadirfan970.github.io/FindMyPhoneWebsite/" target="_blank" rel="noopener noreferrer">Find My Phone v2.0</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p class="footer-contact-line"><i class="fas fa-location-dot"></i> Muzaffargarh, Punjab, Pakistan</p>
+          <p class="footer-contact-line"><i class="fas fa-phone"></i> <a href="tel:+923226527520">+92 322 6527520</a></p>
+          <p class="footer-contact-line"><i class="fas fa-envelope"></i> <a href="mailto:metabizsol@gmail.com">metabizsol@gmail.com</a></p>
         </div>
       </div>
 
-      <div class="footer-links">
-        <h4>Navigation</h4>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#services">Our Services</a></li>
-          <li><a href="#portfolio">Case Studies</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; 2026 MetaBiz Solutions. All rights reserved.</p>
+        <p>Built with clean, fast web standards.</p>
       </div>
-
-      <div class="footer-links">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="#team">Leadership &amp; Team</a></li>
-          <li><a href="#testimonials">Client Reviews</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-links">
-        <h4>Headquarters</h4>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><i class="fas fa-location-dot" style="color:var(--primary);"></i> Muzaffargarh, Punjab, Pakistan</p>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;"><i class="fas fa-phone" style="color:var(--primary);"></i> +92 322 6527520</p>
-        <p style="color:var(--text-muted); font-size:0.9rem;"><i class="fas fa-envelope" style="color:var(--primary);"></i> metabizsol@gmail.com</p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>Copyright &copy; 2026 MetaBiz Solution. All Rights Reserved.</p>
-      <p>Designed for Ultimate Visual Distinction.</p>
     </div>
   </footer>
 
-  <!-- CASE STUDY INSPECTOR MODAL -->
-  <div class="case-modal-backdrop" id="caseModal">
-    <div class="case-modal-window">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; padding-bottom:0.8rem; border-bottom:1px solid var(--border-subtle);">
-        <span class="section-tag" id="caseModalMeta" style="margin:0;">CASE STUDY</span>
-        <button onclick="closeCaseModal()" style="background:transparent; border:none; color:var(--text-main); font-size:1.2rem;"><i class="fas fa-times"></i></button>
+  <!-- ======================================================================
+       PROJECT DETAILS MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <span class="tag tag-blue" id="modalCategory">Category</span>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">
+          <i class="fas fa-xmark"></i>
+        </button>
       </div>
-      <h3 id="caseModalTitle" style="font-family:var(--font-display); font-size:1.5rem; color:var(--text-main); margin-bottom:0.5rem;">Project Title</h3>
-      <div id="caseModalBudget" style="font-family:var(--font-mono); font-size:0.85rem; color:var(--accent); font-weight:700; margin-bottom:1rem;">Budget</div>
-      <p id="caseModalDesc" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1.5rem;"></p>
-      <div id="caseModalTags" class="portfolio-tag-list" style="margin-bottom:1.5rem;"></div>
-      <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
-        <a href="#" id="caseModalLiveBtn" target="_blank" rel="noopener" class="btn-premium btn-secondary" style="flex:1; display:none;">
-          <i class="fas fa-arrow-up-right-from-square"></i> Visit Live Website &amp; APK
+      <h3 id="modalTitle">Project Title</h3>
+      <p class="modal-desc" id="modalDesc">Project description</p>
+      <div class="modal-meta">Built by <strong id="modalOwner">Developer</strong></div>
+      <div class="service-tags" id="modalTags"></div>
+      <div class="modal-actions">
+        <a href="#" id="modalRepoBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <i class="fab fa-github"></i> View Code
         </a>
-        <a href="#" id="caseModalWaBtn" target="_blank" rel="noopener" class="btn-premium btn-primary" style="flex:1;">
-          <i class="fab fa-whatsapp"></i> Request a Similar Solution on WhatsApp
+        <a href="#" id="modalLiveBtn" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <i class="fas fa-arrow-up-right-from-square"></i> Live Demo
+        </a>
+        <a href="#" id="modalQuoteBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+          <i class="fab fa-whatsapp"></i> Build Something Similar
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Three.js WebGL Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-  <script>
-    /* ==========================================================================
-       1. LIGHT / DARK MODE SWITCHER & BRAND ACCENT PALETTES
-       ========================================================================== */
-    let currentThemeMode = 'dark';
-    let threePrimaryMat, threeSecondaryMat, threeCrystalMat;
-
-    function toggleColorScheme() {
-      const htmlEl = document.documentElement;
-      const iconEl = document.getElementById('themeModeIcon');
-      const labelEl = document.getElementById('themeModeLabel');
-
-      currentThemeMode = currentThemeMode === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', currentThemeMode);
-
-      if (currentThemeMode === 'light') {
-        iconEl.className = 'fas fa-moon';
-        labelEl.textContent = 'Dark';
-        if (threePrimaryMat) threePrimaryMat.opacity = 0.28;
-        if (threeCrystalMat) threeCrystalMat.opacity = 0.42;
-      } else {
-        iconEl.className = 'fas fa-sun';
-        labelEl.textContent = 'Light';
-        if (threePrimaryMat) threePrimaryMat.opacity = 0.56;
-        if (threeCrystalMat) threeCrystalMat.opacity = 0.72;
-      }
-    }
-
-    function setBrandTheme(p, s, a, btn) {
-      document.documentElement.style.setProperty('--primary', p);
-      document.documentElement.style.setProperty('--secondary', s);
-      document.documentElement.style.setProperty('--accent', a);
-      document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      if (threePrimaryMat && threeSecondaryMat) {
-        threePrimaryMat.color.set(p);
-        threeSecondaryMat.color.set(s);
-        if (threeCrystalMat) threeCrystalMat.color.set(p);
-      }
-    }
-
-    /* ==========================================================================
-       2. GLOWING COMET CURSOR & TAIL ENGINE (DESKTOP MOUSE + MOBILE SWIPE)
-       ========================================================================== */
-    function initCometCursorAndTailEngine() {
-      const canvas = document.getElementById('comet-fx-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-
-      const cometHead = document.getElementById('cometHeadNode');
-      const cursorPill = document.getElementById('cursorPill');
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize);
-
-      const tailNodes = [];
-      const sparks = [];
-      const shockwaves = [];
-
-      let pointerX = window.innerWidth / 2;
-      let pointerY = window.innerHeight / 2;
-      let headX = pointerX;
-      let headY = pointerY;
-      let isPointerActive = false;
-
-      function getBrandColors() {
-        const style = getComputedStyle(document.documentElement);
-        return {
-          primary: style.getPropertyValue('--primary').trim() || '#00d2ff',
-          secondary: style.getPropertyValue('--secondary').trim() || '#7928ca',
-          accent: style.getPropertyValue('--accent').trim() || '#ff2a85'
-        };
-      }
-
-      function pushCometTrailPoint(x, y) {
-        tailNodes.push({ x, y, life: 1.0 });
-        if (tailNodes.length > 36) {
-          tailNodes.shift();
-        }
-
-        // Emit subtle glowing cosmic dust particles from the comet tail
-        if (Math.random() < 0.48) {
-          const cols = getBrandColors();
-          sparks.push({
-            x: x + (Math.random() - 0.5) * 10,
-            y: y + (Math.random() - 0.5) * 10,
-            vx: (Math.random() - 0.5) * 1.3,
-            vy: (Math.random() - 0.5) * 1.3 + 0.3,
-            radius: 1.2 + Math.random() * 2.2,
-            alpha: 0.95,
-            color: Math.random() > 0.45 ? cols.primary : '#ffffff'
-          });
-        }
-      }
-
-      function triggerCometBurst(x, y) {
-        const cols = getBrandColors();
-        shockwaves.push({
-          x,
-          y,
-          radius: 4,
-          maxRadius: 70,
-          alpha: 0.85,
-          color: cols.primary
-        });
-
-        for (let i = 0; i < 12; i++) {
-          const angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.2;
-          const speed = 1.8 + Math.random() * 2.6;
-          sparks.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            radius: 1.8 + Math.random() * 2,
-            alpha: 1,
-            color: i % 2 === 0 ? '#ffffff' : cols.primary
-          });
-        }
-      }
-
-      // Desktop Mouse Tracking
-      window.addEventListener('mousemove', e => {
-        pointerX = e.clientX;
-        pointerY = e.clientY;
-        isPointerActive = true;
-        pushCometTrailPoint(pointerX, pointerY);
-
-        const hoverEl = e.target.closest('[data-cursor], a, button');
-        if (hoverEl) {
-          document.body.classList.add('cursor-hover');
-          if (cursorPill) cursorPill.textContent = hoverEl.getAttribute('data-cursor') || 'EXPLORE';
-        } else {
-          document.body.classList.remove('cursor-hover');
-        }
-      });
-
-      window.addEventListener('mousedown', e => {
-        document.body.classList.add('cursor-click');
-        triggerCometBurst(e.clientX, e.clientY);
-      });
-
-      window.addEventListener('mouseup', () => {
-        document.body.classList.remove('cursor-click');
-      });
-
-      // Mobile Touch Swipe Comet Tracking
-      window.addEventListener('touchstart', e => {
-        const t = e.touches[0];
-        if (t) {
-          tailNodes.length = 0;
-          pointerX = t.clientX;
-          pointerY = t.clientY;
-          pushCometTrailPoint(pointerX, pointerY);
-          triggerCometBurst(pointerX, pointerY);
-        }
-      }, { passive: true });
-
-      window.addEventListener('touchmove', e => {
-        const t = e.touches[0];
-        if (t) {
-          pointerX = t.clientX;
-          pointerY = t.clientY;
-          pushCometTrailPoint(pointerX, pointerY);
-        }
-      }, { passive: true });
-
-      function renderCometLoop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const cols = getBrandColors();
-
-        // Smoothly interpolate Desktop Comet Star Icon & Context Pill
-        headX += (pointerX - headX) * 0.35;
-        headY += (pointerY - headY) * 0.35;
-        if (cometHead && isPointerActive) {
-          cometHead.style.left = `${headX}px`;
-          cometHead.style.top = `${headY}px`;
-        }
-        if (cursorPill && isPointerActive) {
-          cursorPill.style.left = `${headX}px`;
-          cursorPill.style.top = `${headY}px`;
-        }
-
-        // 1. Render Tapered Glowing Comet Tail
-        if (tailNodes.length > 2) {
-          ctx.save();
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-
-          for (let i = 1; i < tailNodes.length - 1; i++) {
-            const p0 = tailNodes[i - 1];
-            const p1 = tailNodes[i];
-            const p2 = tailNodes[i + 1];
-
-            const mid1X = (p0.x + p1.x) / 2;
-            const mid1Y = (p0.y + p1.y) / 2;
-            const mid2X = (p1.x + p2.x) / 2;
-            const mid2Y = (p1.y + p2.y) / 2;
-
-            // Progress from tail tip (0.0) to comet head (1.0)
-            const progress = i / tailNodes.length;
-            const alpha = Math.max(0, progress * p1.life);
-
-            // Outer glowing plasma coma
-            ctx.beginPath();
-            ctx.moveTo(mid1X, mid1Y);
-            ctx.quadraticCurveTo(p1.x, p1.y, mid2X, mid2Y);
-            ctx.strokeStyle = progress > 0.45 ? cols.primary : cols.accent;
-            ctx.lineWidth = Math.max(1, progress * 16 * p1.life);
-            ctx.globalAlpha = alpha * 0.45;
-            ctx.shadowColor = cols.primary;
-            ctx.shadowBlur = 20;
-            ctx.stroke();
-
-            // Inner white-hot comet core stream
-            if (progress > 0.35) {
-              ctx.beginPath();
-              ctx.moveTo(mid1X, mid1Y);
-              ctx.quadraticCurveTo(p1.x, p1.y, mid2X, mid2Y);
-              ctx.strokeStyle = '#ffffff';
-              ctx.lineWidth = Math.max(0.8, progress * 5.5 * p1.life);
-              ctx.globalAlpha = alpha * 0.9;
-              ctx.shadowBlur = 8;
-              ctx.stroke();
-            }
-          }
-
-          // Bright Glowing Head Orb at the leading point (Great on Mobile Touch Swipes too)
-          const newest = tailNodes[tailNodes.length - 1];
-          if (newest && newest.life > 0.2) {
-            const grad = ctx.createRadialGradient(newest.x, newest.y, 1, newest.x, newest.y, 18 * newest.life);
-            grad.addColorStop(0, '#ffffff');
-            grad.addColorStop(0.4, cols.primary);
-            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            ctx.fillStyle = grad;
-            ctx.globalAlpha = newest.life;
-            ctx.beginPath();
-            ctx.arc(newest.x, newest.y, 18 * newest.life, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          ctx.restore();
-        }
-
-        // Decay Comet Tail Points smoothly even when mouse stops
-        for (let i = tailNodes.length - 1; i >= 0; i--) {
-          tailNodes[i].life -= 0.036;
-          if (tailNodes[i].life <= 0) {
-            tailNodes.splice(i, 1);
-          }
-        }
-
-        // 2. Render Expanding Click/Tap Shockwaves
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-          const sw = shockwaves[i];
-          sw.radius += (sw.maxRadius - sw.radius) * 0.15;
-          sw.alpha -= 0.035;
-
-          if (sw.alpha <= 0) {
-            shockwaves.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
-          ctx.strokeStyle = sw.color;
-          ctx.lineWidth = 2;
-          ctx.globalAlpha = sw.alpha;
-          ctx.shadowColor = sw.color;
-          ctx.shadowBlur = 12;
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        // 3. Render Cosmic Stardust Sparks
-        for (let i = sparks.length - 1; i >= 0; i--) {
-          const sp = sparks[i];
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.alpha -= 0.028;
-
-          if (sp.alpha <= 0) {
-            sparks.splice(i, 1);
-            continue;
-          }
-
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, sp.radius, 0, Math.PI * 2);
-          ctx.fillStyle = sp.color;
-          ctx.globalAlpha = sp.alpha;
-          ctx.shadowColor = cols.primary;
-          ctx.shadowBlur = 8;
-          ctx.fill();
-          ctx.restore();
-        }
-
-        requestAnimationFrame(renderCometLoop);
-      }
-      renderCometLoop();
-    }
-
-    /* ==========================================================================
-       3. INTERACTIVE PROJECT SCOPE & PKR ESTIMATOR LOGIC
-       ========================================================================== */
-    const baseServices = [
-      { name: 'POS System Suite', min: 60000, max: 100000, time: '2 – 4 Weeks' },
-      { name: 'Native / Cross-Platform Mobile App', min: 50000, max: 90000, time: '3 – 5 Weeks' },
-      { name: 'Custom Python / C# ERP Software', min: 70000, max: 150000, time: '3 – 6 Weeks' },
-      { name: 'WordPress / Shopify Storefront', min: 30000, max: 55000, time: '1 – 3 Weeks' },
-      { name: 'Custom Full-Stack Web Platform', min: 45000, max: 85000, time: '2 – 4 Weeks' },
-      { name: 'Brand Identity & Figma UI/UX Kit', min: 15000, max: 35000, time: '1 – 2 Weeks' }
-    ];
-
-    let selectedServiceIdx = 0;
-    let activeAddons = new Map();
-
-    function selectEstService(idx, btnEl) {
-      selectedServiceIdx = idx;
-      document.querySelectorAll('.est-service-btn').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      recalculateEstimate();
-    }
-
-    function toggleEstAddon(cost, label, chipEl) {
-      if (activeAddons.has(label)) {
-        activeAddons.delete(label);
-        chipEl.classList.remove('active');
-      } else {
-        activeAddons.set(label, cost);
-        chipEl.classList.add('active');
-      }
-      recalculateEstimate();
-    }
-
-    function recalculateEstimate() {
-      const base = baseServices[selectedServiceIdx];
-      let addonSum = 0;
-      activeAddons.forEach(val => addonSum += val);
-
-      const totalMin = (base.min + addonSum).toLocaleString();
-      const totalMax = (base.max + addonSum).toLocaleString();
-
-      document.getElementById('estPriceDisplay').textContent = `${totalMin} – ${totalMax} PKR`;
-      document.getElementById('estTimeDisplay').innerHTML = `<i class="far fa-clock"></i> ${base.time}`;
-
-      const addonNames = Array.from(activeAddons.keys());
-      const addonText = addonNames.length ? ` with add-ons (${addonNames.join(', ')})` : '';
-      const waMsg = encodeURIComponent(`Hello MetaBiz! I configured a "${base.name}"${addonText} on your website. Estimated Range: ${totalMin} - ${totalMax} PKR. Let's discuss!`);
-      document.getElementById('estWhatsappBtn').href = `https://wa.me/923226527520?text=${waMsg}`;
-    }
-    recalculateEstimate();
-
-    /* ==========================================================================
-       4. ALL 20 CLIENT TESTIMONIALS WITH FILTERING & TOUCH SWIPE
-       ========================================================================== */
-    const allTestimonials = [
-      { cat: 'asad', quote: "MetaBiz built a custom Pharmacy POS system for our 3 branches. Asad Irfan's expertise in real-time drug expiry alerts and inventory sync is absolutely flawless. Outstanding work!", name: "Tariq Mahmoud", role: "CEO, Al-Buraq Pharmacy" },
-      { cat: 'asad', quote: "Our bakery POS system with custom recipe ingredient costing is saving us hours every day. Asad Irfan engineered every detail brilliantly — a true software genius!", name: "Fatima Al-Zahra", role: "Founder, Bloom Bakery" },
-      { cat: 'asad', quote: "The desktop tracking software Asad Irfan developed for us is fast, lightweight, and syncs offline perfectly. Our field management team is absolutely loving every feature!", name: "Marcus Thorne", role: "Director, Apex Logistics" },
-      { cat: 'asad', quote: "Restaurant POS with multi-terminal kitchen display screens — all crafted by Asad Irfan. Order processing speed has doubled. He is an incredibly talented developer!", name: "Zayd Al-Hassan", role: "Owner, Shawarma Express Chain" },
-      { cat: 'web', quote: "Our Shopify storefront conversion rates jumped 40% after Muhammad Haseeb and Muhammad Mudassir redesigned our UI/UX. The custom animations and performance optimizations are simply world-class!", name: "Sarah Jenkins", role: "Co-Founder, Muse Boutique" },
-      { cat: 'asad', quote: "An enterprise-level retail inventory POS managing 20k+ SKUs smoothly. Asad Irfan's C# database backend handles our high transaction volumes without a single hiccup. Exceptional!", name: "Bilal Ibrahim", role: "Director, Medina Departmental Store" },
-      { cat: 'asad', quote: "We commissioned a custom Python scraping and automation desktop tool. Asad Irfan's coding standards and architecture skills are exceptionally high. Highly recommended!", name: "Liam Henderson", role: "CTO, Venture Capital Partners" },
-      { cat: 'web', quote: "A gorgeous custom WordPress booking website for our clinic. Muhammad Haseeb and Muhammad Mudassir delivered a fully secure, responsive, and HIPAA-compliant solution we are proud of!", name: "Aisha Farooq", role: "MD, Zenith Healthcare" },
-      { cat: 'babar', quote: "Babar Ali's portrait illustrations and custom brand banners gave our agency a complete premium identity refresh. His creativity and attention to detail are absolutely unmatched!", name: "Sophia Caldwell", role: "Marketing Manager, Ignite Media" },
-      { cat: 'asad', quote: "Bakery order tracker POS that automatically calculates batch sizes — developed by Asad Irfan. The interface is intuitive, fast, and the after-sales support has been phenomenal!", name: "Saad Rehman", role: "Founder, Gourmet Delights Bakery" },
-      { cat: 'web', quote: "A custom WordPress WooCommerce solution with airtight security and seamless payments. Muhammad Haseeb and Muhammad Mudassir are simply the best web developers we have ever worked with!", name: "Emma Watson", role: "Owner, Clover Cosmetics" },
-      { cat: 'asad', quote: "A highly functional custom ERP desktop software for our textile factory. Asad Irfan tracked every manufacturing step and invoice in real-time. His work is simply brilliant and reliable!", name: "Maryam Yusuf", role: "CEO, Al-Falah Apparel" },
-      { cat: 'asad', quote: "Asad Irfan's C# desktop integration for our manufacturing pipeline works flawlessly under heavy load. He truly understands enterprise-level technical requirements like no one else.", name: "David Miller", role: "VP of Engineering, CoreTech USA" },
-      { cat: 'web', quote: "Custom Shopify subscription app with automated email triggers — delivered perfectly by Muhammad Haseeb and Muhammad Mudassir. They exceeded our expectations in every way possible!", name: "Zainab Al-Attas", role: "Founder, Oasis Perfumes" },
-      { cat: 'web', quote: "WordPress property listing site with custom filter widgets and map APIs. Muhammad Haseeb and Muhammad Mudassir exceeded our speed and aesthetic requirements. Absolutely phenomenal team!", name: "Christopher Vance", role: "Director, Elite Real Estate" },
-      { cat: 'waseem', quote: "Muhammad Waseem ran our Facebook and Instagram ad campaigns and our leads tripled within the first month. His targeting strategies and creative ad copy are phenomenally effective!", name: "Nadia Al-Rashid", role: "Founder, Luxe Beauty Studio" },
-      { cat: 'waseem', quote: "Muhammad Waseem transformed our Google Ads account completely. Our cost-per-click dropped by 35% and our online sales doubled in just 60 days. A true digital marketing expert!", name: "Oliver Grant", role: "CEO, NovaTech Gadgets" },
-      { cat: 'waseem', quote: "We hired Muhammad Waseem for full social media management and SEO. Within 3 months our organic traffic grew by 120% and our brand visibility skyrocketed. Truly exceptional results!", name: "Hira Baig", role: "Director, Bloom Events & Weddings" },
-      { cat: 'babar', quote: "Babar Ali designed our entire brand identity from scratch — logo, business cards, packaging, and social media kits. Every single element was polished and pixel-perfect. An absolute design genius!", name: "Kamran Siddiqui", role: "Founder, Horizon Coffee Roasters" },
-      { cat: 'babar', quote: "Babar Ali created stunning product packaging visuals and promotional flyers for our launch campaign. His designs captured our brand essence perfectly and impressed every stakeholder we presented to!", name: "Amelia Torres", role: "Marketing Lead, PureGlow Skincare" }
-    ];
-
-    let filteredReviews = [...allTestimonials];
-    let currentSlideIdx = 0;
-
-    function renderTestimonials() {
-      const track = document.getElementById('testimonial-track');
-      track.innerHTML = filteredReviews.map(item => `
-        <div class="testimonial-slide">
-          <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
-          <p>"${item.quote}"</p>
-          <div class="client-info">
-            <h4>${item.name}</h4>
-            <span>${item.role}</span>
-            <div class="star-rating">★★★★★</div>
-          </div>
-        </div>
-      `).join('');
-      currentSlideIdx = 0;
-      updateSliderPosition();
-    }
-
-    function updateSliderPosition() {
-      const track = document.getElementById('testimonial-track');
-      track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
-      document.getElementById('sliderCounterPill').textContent = `${currentSlideIdx + 1} / ${filteredReviews.length}`;
-    }
-
-    function filterTestimonials(cat, btnEl) {
-      document.querySelectorAll('.testi-chip').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
-      filteredReviews = cat === 'all' ? [...allTestimonials] : allTestimonials.filter(t => t.cat === cat);
-      renderTestimonials();
-    }
-
-    document.getElementById('slide-next').addEventListener('click', () => {
-      currentSlideIdx = (currentSlideIdx + 1) % filteredReviews.length;
-      updateSliderPosition();
-    });
-
-    document.getElementById('slide-prev').addEventListener('click', () => {
-      currentSlideIdx = (currentSlideIdx - 1 + filteredReviews.length) % filteredReviews.length;
-      updateSliderPosition();
-    });
-
-    let testiTouchX = 0;
-    const testiSlider = document.getElementById('testimonialSlider');
-    testiSlider.addEventListener('touchstart', e => { testiTouchX = e.changedTouches[0].screenX; }, { passive: true });
-    testiSlider.addEventListener('touchend', e => {
-      const diff = e.changedTouches[0].screenX - testiTouchX;
-      if (Math.abs(diff) > 45) {
-        currentSlideIdx = diff < 0
-          ? (currentSlideIdx + 1) % filteredReviews.length
-          : (currentSlideIdx - 1 + filteredReviews.length) % filteredReviews.length;
-        updateSliderPosition();
-      }
-    }, { passive: true });
-
-    /* ==========================================================================
-       5. PORTFOLIO FILTER, CASE MODAL, COUNTERS & FAQ
-       ========================================================================== */
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const portfolioCards = document.querySelectorAll('.portfolio-card');
-
-    filterButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        filterButtons.forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        const filterValue = button.getAttribute('data-filter');
-
-        portfolioCards.forEach(card => {
-          if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
-            card.style.display = card.classList.contains('portfolio-card-featured') && window.innerWidth > 1080 ? 'grid' : 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    function openCaseModal(cardEl) {
-      const title = cardEl.querySelector('h4').textContent;
-      const meta = cardEl.querySelector('.portfolio-meta').textContent;
-      const budget = cardEl.querySelector('.project-budget-badge').textContent;
-      const desc = cardEl.querySelector('p').textContent;
-      const tagsHtml = cardEl.querySelector('.portfolio-tag-list').innerHTML;
-
-      document.getElementById('caseModalMeta').textContent = meta;
-      document.getElementById('caseModalTitle').textContent = title;
-      document.getElementById('caseModalBudget').textContent = budget;
-      document.getElementById('caseModalDesc').textContent = desc;
-      document.getElementById('caseModalTags').innerHTML = tagsHtml;
-
-      const msg = encodeURIComponent(`Hello MetaBiz! I inspected your "${title}" (${budget}) case study and would like to discuss a similar project.`);
-      document.getElementById('caseModalWaBtn').href = `https://wa.me/923226527520?text=${msg}`;
-      const liveBtn = document.getElementById('caseModalLiveBtn');
-      const liveUrl = cardEl.getAttribute('data-live-url');
-      if (liveBtn && liveUrl) {
-        liveBtn.href = liveUrl;
-        liveBtn.style.display = 'inline-flex';
-      } else if (liveBtn) {
-        liveBtn.style.display = 'none';
-      }
-      document.getElementById('caseModal').classList.add('open');
-    }
-
-    function closeCaseModal() {
-      document.getElementById('caseModal').classList.remove('open');
-    }
-
-    document.getElementById('caseModal').addEventListener('click', e => {
-      if (e.target.id === 'caseModal') closeCaseModal();
-    });
-
-    const counterObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.querySelectorAll('.counter-number').forEach(counter => {
-            const target = parseInt(counter.getAttribute('data-target'), 10);
-            const inc = Math.ceil(target / 90);
-            const tick = () => {
-              const curr = parseInt(counter.innerText, 10);
-              if (curr < target) {
-                counter.innerText = Math.min(curr + inc, target);
-                setTimeout(tick, 16);
-              } else {
-                counter.innerText = target;
-              }
-            };
-            tick();
-          });
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.25 });
-
-    const countersSec = document.querySelector('.counters');
-    if (countersSec) counterObserver.observe(countersSec);
-
-    document.querySelectorAll('.faq-item').forEach(item => {
-      item.querySelector('.faq-header').addEventListener('click', () => {
-        const isActive = item.classList.contains('active');
-        document.querySelectorAll('.faq-item').forEach(el => {
-          el.classList.remove('active');
-          el.querySelector('.faq-body').style.maxHeight = '0';
-        });
-        if (!isActive) {
-          item.classList.add('active');
-          const body = item.querySelector('.faq-body');
-          body.style.maxHeight = body.scrollHeight + 'px';
-        }
-      });
-    });
-
-    /* ==========================================================================
-       6. THREE.JS 3D IRIDESCENT TORUS SCULPTURE
-       ========================================================================== */
-    let target3DX = 0, target3DY = 0;
-
-    function initThreeSculpture() {
-      const canvas = document.getElementById('webgl-canvas');
-      if (!window.THREE || !canvas) return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-      camera.position.z = window.innerWidth < 768 ? 30 : 24;
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-      const hemi = new THREE.HemisphereLight(0x00d2ff, 0x7928ca, 0.9);
-      scene.add(hemi);
-
-      const pLight1 = new THREE.PointLight(0x00d2ff, 3.4, 120);
-      pLight1.position.set(18, 14, 15);
-      scene.add(pLight1);
-
-      const pLight2 = new THREE.PointLight(0xff2a85, 3.1, 120);
-      pLight2.position.set(-18, -14, 12);
-      scene.add(pLight2);
-
-      const rimDir = new THREE.DirectionalLight(0xffffff, 1.2);
-      rimDir.position.set(-8, 14, 10);
-      scene.add(rimDir);
-
-      // Multi-Material 3D Sculpture: Translucent Crystal TorusKnot + Brushed Metal Wireframe + Glossy Alloy Halos
-      threeCrystalMat = new THREE.MeshPhysicalMaterial({
-        color: 0x00d2ff,
-        emissive: 0x1e1b4b,
-        emissiveIntensity: 0.35,
-        metalness: 0.25,
-        roughness: 0.08,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.05,
-        transparent: true,
-        opacity: 0.72
-      });
-
-      threePrimaryMat = new THREE.MeshStandardMaterial({
-        color: 0x00d2ff,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.56,
-        roughness: 0.14,
-        metalness: 0.92
-      });
-
-      threeSecondaryMat = new THREE.MeshPhysicalMaterial({
-        color: 0x7928ca,
-        emissive: 0x3b0764,
-        emissiveIntensity: 0.35,
-        metalness: 0.9,
-        roughness: 0.15,
-        clearcoat: 0.9,
-        transparent: true,
-        opacity: 0.65
-      });
-
-      const sculptureGroup = new THREE.Group();
-      scene.add(sculptureGroup);
-
-      // 1. Solid Crystal TorusKnot Core
-      const knotGeo = new THREE.TorusKnotGeometry(4.5, 1.2, 130, 22);
-      const crystalKnot = new THREE.Mesh(knotGeo, threeCrystalMat);
-      crystalKnot.position.set(10, 2, -5);
-      sculptureGroup.add(crystalKnot);
-
-      // 2. Precision Metallic Wireframe Cage hugging the Crystal Knot
-      const wireKnot = new THREE.Mesh(knotGeo, threePrimaryMat);
-      wireKnot.position.set(10, 2, -5);
-      wireKnot.scale.setScalar(1.015);
-      sculptureGroup.add(wireKnot);
-
-      // 3. Dual Concentric Gyroscopic Alloy Halos
-      const haloGeo = new THREE.TorusGeometry(8.8, 0.14, 24, 110);
-      const haloMesh = new THREE.Mesh(haloGeo, threeSecondaryMat);
-      haloMesh.position.set(10, 2, -5);
-      haloMesh.rotation.x = Math.PI / 2.4;
-      sculptureGroup.add(haloMesh);
-
-      const halo2 = new THREE.Mesh(new THREE.TorusGeometry(10.6, 0.08, 18, 110), threePrimaryMat);
-      halo2.position.set(10, 2, -5);
-      halo2.rotation.y = Math.PI / 3.2;
-      sculptureGroup.add(halo2);
-
-      // 4. Orbiting Crystal Satellites & Cosmic Dust
-      const satGeo = new THREE.OctahedronGeometry(0.65, 0);
-      const satellites = [];
-      for (let i = 0; i < 6; i++) {
-        const sat = new THREE.Mesh(satGeo, i % 2 === 0 ? threeCrystalMat : threeSecondaryMat);
-        const angle = (Math.PI * 2 * i) / 6;
-        sat.position.set(10 + Math.cos(angle) * 9.5, 2 + Math.sin(angle) * 5, -5);
-        sculptureGroup.add(sat);
-        satellites.push({ mesh: sat, baseAngle: angle });
-      }
-
-      const dustCount = 340;
-      const dustPos = new Float32Array(dustCount * 3);
-      for (let i = 0; i < dustCount * 3; i++) {
-        dustPos[i] = (Math.random() - 0.5) * 65;
-      }
-      const dustGeo = new THREE.BufferGeometry();
-      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-      const dustMat = new THREE.PointsMaterial({ size: 0.14, color: 0x00d2ff, transparent: true, opacity: 0.45 });
-      const dustCloud = new THREE.Points(dustGeo, dustMat);
-      scene.add(dustCloud);
-
-      window.addEventListener('mousemove', e => {
-        target3DX = (e.clientX / window.innerWidth - 0.5) * 4;
-        target3DY = -(e.clientY / window.innerHeight - 0.5) * 4;
-      });
-
-      window.addEventListener('deviceorientation', e => {
-        target3DX = ((e.gamma || 0) / 45) * 3.5;
-        target3DY = (((e.beta || 0) - 45) / 45) * 3.5;
-      });
-
-      const clock3D = new THREE.Clock();
-      function animate3D() {
-        const t = clock3D.getElapsedTime();
-        const scrollY = window.scrollY;
-        crystalKnot.rotation.y += 0.004;
-        crystalKnot.rotation.x += 0.002;
-        wireKnot.rotation.copy(crystalKnot.rotation);
-        haloMesh.rotation.z -= 0.0035;
-        halo2.rotation.x += 0.0028;
-
-        satellites.forEach((s, idx) => {
-          const a = s.baseAngle + t * (0.35 + idx * 0.04);
-          s.mesh.position.x = 10 + Math.cos(a) * 9.5;
-          s.mesh.position.z = -5 + Math.sin(a) * 4.5;
-          s.mesh.rotation.y += 0.02;
-        });
-
-        dustCloud.rotation.y = t * 0.02;
-
-        sculptureGroup.position.x += (target3DX - sculptureGroup.position.x) * 0.05;
-        sculptureGroup.position.y += (target3DY + scrollY * 0.004 - sculptureGroup.position.y) * 0.05;
-        sculptureGroup.rotation.y = scrollY * 0.0004;
-
-        renderer.render(scene, camera);
-        requestAnimationFrame(animate3D);
-      }
-      animate3D();
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.position.z = window.innerWidth < 768 ? 30 : 24;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-    }
-
-    /* ==========================================================================
-       7. SPOTLIGHT CARDS & SCROLL TELEMETRY
-       ========================================================================== */
-    const isTouchPointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    document.querySelectorAll('.spotlight-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const relX = e.clientX - rect.left;
-        const relY = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${relX}px`);
-        card.style.setProperty('--mouse-y', `${relY}px`);
-        if (!isTouchPointer) {
-          const rx = ((relY - rect.height / 2) / (rect.height / 2)) * -3.2;
-          const ry = ((relX - rect.width / 2) / (rect.width / 2)) * 3.2;
-          card.style.transform = `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-        }
-      });
-      card.addEventListener('mouseleave', () => {
-        if (!isTouchPointer) {
-          card.style.transform = '';
-        }
-      });
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderTestimonials();
-      initCometCursorAndTailEngine();
-      initThreeSculpture();
-
-      const revObserver = new IntersectionObserver(entries => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal-on-scroll').forEach(el => revObserver.observe(el));
-
-      const header = document.getElementById('header');
-      const dockBtns = document.querySelectorAll('.mobile-bottom-dock .dock-btn');
-
-      window.addEventListener('scroll', () => {
-        const sTop = window.pageYOffset;
-        header.classList.toggle('scrolled', sTop > 40);
-
-        const dHeight = document.documentElement.scrollHeight - window.innerHeight;
-        document.getElementById('scrollProgressBar').style.width = `${dHeight > 0 ? (sTop / dHeight) * 100 : 0}%`;
-
-        const secIds = ['home', 'services', 'portfolio', 'team', 'contact'];
-        let currentSec = 'home';
-        secIds.forEach(id => {
-          const el = document.getElementById(id);
-          if (el && sTop >= el.offsetTop - 260) currentSec = id;
-        });
-
-        dockBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('href') === `#${currentSec}`);
-        });
-      }, { passive: true });
-    });
-  </script>
+  <script src="./script.js"></script>
 </body>
 </html>
