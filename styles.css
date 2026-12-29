@@ -1235,7 +1235,7 @@ button {
 }
 
 .team-photo-wrap {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
   background: var(--bg-muted);
   border-bottom: 1px solid var(--border);
@@ -1245,8 +1245,28 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: 50% 20%;
   transition: transform 0.4s var(--ease);
+}
+
+.team-photo-wrap img.pos-asad {
+  object-position: 50% 15%;
+}
+
+.team-photo-wrap img.pos-haseeb {
+  object-position: 54% 26%;
+}
+
+.team-photo-wrap img.pos-waseem {
+  object-position: 50% 16%;
+}
+
+.team-photo-wrap img.pos-babar {
+  object-position: 52% 18%;
+}
+
+.team-photo-wrap img.pos-mudassir {
+  object-position: 55% 26%;
 }
 
 .team-card:hover .team-photo-wrap img {
