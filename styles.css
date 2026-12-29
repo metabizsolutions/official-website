@@ -1266,7 +1266,7 @@ button {
 }
 
 .team-photo-wrap img.pos-mudassir {
-  object-position: 50% 4%;
+  object-position: 50% 0%;
 }
 
 .team-card:hover .team-photo-wrap img {
