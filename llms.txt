@@ -1,0 +1,23 @@
+# MetaBiz Solutions
+
+> MetaBiz Solutions is a software engineering company in Muzaffargarh, Punjab, Pakistan, building custom POS systems, full-stack web applications, Android mobile apps, desktop ERP software, and industrial PLC/HMI automation platforms for clients worldwide.
+
+## Official Links
+
+- [Website](https://metabizsolutions.github.io/official-website/): Official company website with services, portfolio, team, reviews, and contact details.
+- [GitHub Organization](https://github.com/metabizsolutions): Official repositories.
+- [WhatsApp Contact](https://wa.me/923226527520): Direct inquiry channel (+92 322 6527520).
+- Email: metabizsol@gmail.com
+
+## Team (5 Developers)
+
+- **Asad Irfan** (Developer): Creator of Find My Phone (Android anti-theft & GPS recovery), Baloch Tools POS, Shamim Autos POS, cloud automation bots, and PLC/HMI industrial systems. [Portfolio](https://metabizsolutions.github.io/asadirfan/) · [GitHub](https://github.com/asadirfan970)
+- **M. Haseeb** (Developer): Bilingual offline POS apps, Kotlin Android tools (Guardian Parental Control, Calorie Coach), and PHP/MySQL platforms (MedLab Pro). [GitHub](https://github.com/haseebahmad4102/)
+- **M. Waseem** (Developer): Full-stack platforms including NexMart, TeamTalk, BloodConnect, Online College Management System, Virtual Chemistry Lab, OmniLock Sentinel, and MasterTaylors. [GitHub](https://github.com/waseemfullstack88-prog)
+- **Babar Ali** (Developer): Full-stack development, brand identity visuals, packaging, and polished UI assets.
+- **Mudassir Afzal** (Developer): Creator of Crave Station POS, Shamim Autos Website, Dogar Sajji RMS, Edan Crust Pizza Website, SwiftLane Dispatch, and LeadScout AI. [Crave Station Repo](https://github.com/mudassirafzal00381/Crave-Station/)
+
+## Flagship Products
+
+- [Find My Phone v2.0](https://asadirfan970.github.io/FindMyPhoneWebsite/) by Asad Irfan ([Source](https://github.com/asadirfan970/FindMyPhone)): Kotlin / Jetpack Compose Android security suite with DND siren override, Dual-SIM GPS SMS recovery, and lock-screen tamper protection.
+- [Crave Station POS](https://crave-station.vercel.app) by Mudassir Afzal ([Source](https://github.com/mudassirafzal00381/Crave-Station/)): Offline-first restaurant POS and management suite with kitchen screen, recipe stock, cash shifts, and owner dashboard.

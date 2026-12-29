@@ -21,7 +21,7 @@
   --brand-soft: #eff6ff;
   --brand-border: #bfdbfe;
   --accent-cyan: #0891b2;
-  --success: #059669;
+  --success: #047857;
   --success-soft: #ecfdf5;
   --whatsapp: #16a34a;
   --whatsapp-hover: #15803d;
@@ -425,12 +425,14 @@ button {
   background: rgba(15, 23, 42, 0.35);
   z-index: 990;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .mobile-nav.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 
@@ -618,7 +620,7 @@ button {
   flex-shrink: 0;
 }
 
-.hp-meta h3 {
+.hp-meta .hp-title {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text);
@@ -927,7 +929,7 @@ button {
 .card-links {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -935,15 +937,34 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--brand);
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .inline-link:hover {
   color: var(--brand-hover);
+  background: var(--brand-soft);
   text-decoration: underline;
+}
+
+.project-title-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.project-title-btn:hover {
+  color: var(--brand);
 }
 
 .inline-link-muted {
@@ -1419,7 +1440,7 @@ button {
   border-top: 1px solid var(--border);
 }
 
-.review-author h4 {
+.review-author h3 {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--text);
@@ -1847,12 +1868,14 @@ textarea.form-control {
   justify-content: center;
   padding: 20px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .modal-backdrop.open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 

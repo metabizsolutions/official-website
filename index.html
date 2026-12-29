@@ -248,12 +248,15 @@
   <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Icons (non-render-blocking) -->
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
   <link rel="stylesheet" href="./styles.css">
+  <link rel="alternate" type="text/plain" href="./llms.txt" title="MetaBiz Solutions LLM Summary">
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -302,7 +305,7 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true" inert>
     <div class="mobile-nav-panel">
       <ul class="mobile-nav-links">
         <li><a href="#services">Services</a></li>
@@ -362,7 +365,7 @@
               <div class="hp-left">
                 <div class="hp-icon"><i class="fas fa-cash-register"></i></div>
                 <div class="hp-meta">
-                  <h3>Crave Station POS</h3>
+                  <div class="hp-title">Crave Station POS</div>
                   <p>Restaurant POS &bull; Offline Sync &bull; Supabase</p>
                 </div>
               </div>
@@ -374,7 +377,7 @@
               <div class="hp-left">
                 <div class="hp-icon"><i class="fas fa-shield-halved"></i></div>
                 <div class="hp-meta">
-                  <h3>Find My Phone v2.0</h3>
+                  <div class="hp-title">Find My Phone v2.0</div>
                   <p>Android Security &bull; Kotlin 120Hz &bull; GPS Recovery</p>
                 </div>
               </div>
@@ -386,7 +389,7 @@
               <div class="hp-left">
                 <div class="hp-icon"><i class="fas fa-store"></i></div>
                 <div class="hp-meta">
-                  <h3>NexMart Monorepo</h3>
+                  <div class="hp-title">NexMart Monorepo</div>
                   <p>Next.js Storefront &bull; Admin Portal &bull; Prisma</p>
                 </div>
               </div>
@@ -398,7 +401,7 @@
               <div class="hp-left">
                 <div class="hp-icon"><i class="fas fa-car-side"></i></div>
                 <div class="hp-meta">
-                  <h3>Shamim Autos Website</h3>
+                  <div class="hp-title">Shamim Autos Website</div>
                   <p>TypeScript Web Catalog &bull; Companion to POS</p>
                 </div>
               </div>
@@ -582,7 +585,7 @@
               <span class="owner-credit">Developer: <strong>Mudassir Afzal</strong></span>
               <div class="card-links">
                 <a href="https://github.com/mudassirafzal00381/Crave-Station/" target="_blank" rel="noopener noreferrer" class="inline-link inline-link-muted">
-                  <i class="fab fa-github"></i> GitHub Repo
+                  <i class="fab fa-github"></i> Crave Station Code
                 </a>
                 <a href="https://crave-station.vercel.app" target="_blank" rel="noopener noreferrer" class="inline-link">
                   Live Demo <i class="fas fa-arrow-up-right-from-square"></i>
@@ -616,7 +619,7 @@
               <span class="owner-credit">Developer: <strong>Asad Irfan</strong></span>
               <div class="card-links">
                 <a href="https://github.com/asadirfan970/FindMyPhone" target="_blank" rel="noopener noreferrer" class="inline-link inline-link-muted">
-                  <i class="fab fa-github"></i> GitHub Repo
+                  <i class="fab fa-github"></i> Find My Phone Code
                 </a>
                 <a href="https://asadirfan970.github.io/FindMyPhoneWebsite/" target="_blank" rel="noopener noreferrer" class="inline-link">
                   Live Site &amp; APK <i class="fas fa-arrow-up-right-from-square"></i>
@@ -739,7 +742,7 @@
           <!-- 1. Asad Irfan (Developer) -->
           <article class="team-card reveal">
             <div class="team-photo-wrap">
-              <img src="./images/pexels-andrea-piacquadio-845434.jpg" alt="Asad Irfan — Developer at MetaBiz Solutions" class="pos-asad" loading="lazy">
+              <img src="./images/pexels-andrea-piacquadio-845434.jpg" alt="Asad Irfan — Developer at MetaBiz Solutions" class="pos-asad" width="1536" height="1536" loading="lazy">
             </div>
             <div class="team-body">
               <div class="team-head">
@@ -762,7 +765,7 @@
           <!-- 2. M. Haseeb (Developer) -->
           <article class="team-card reveal">
             <div class="team-photo-wrap">
-              <img src="./images/haseeb.jpeg" alt="Muhammad Haseeb — Developer at MetaBiz Solutions" class="pos-haseeb" loading="lazy">
+              <img src="./images/haseeb.jpeg" alt="Muhammad Haseeb — Developer at MetaBiz Solutions" class="pos-haseeb" width="864" height="1152" loading="lazy">
             </div>
             <div class="team-body">
               <div class="team-head">
@@ -785,7 +788,7 @@
           <!-- 3. M. Waseem (Developer) -->
           <article class="team-card reveal">
             <div class="team-photo-wrap">
-              <img src="./images/waseem.jpeg" alt="Muhammad Waseem — Developer at MetaBiz Solutions" class="pos-waseem" loading="lazy">
+              <img src="./images/waseem.jpeg" alt="Muhammad Waseem — Developer at MetaBiz Solutions" class="pos-waseem" width="1254" height="1254" loading="lazy">
             </div>
             <div class="team-body">
               <div class="team-head">
@@ -808,7 +811,7 @@
           <!-- 4. Babar Ali (Developer) -->
           <article class="team-card reveal">
             <div class="team-photo-wrap">
-              <img src="./images/babar.jpeg" alt="Babar Ali — Developer at MetaBiz Solutions" class="pos-babar" loading="lazy">
+              <img src="./images/babar.jpeg" alt="Babar Ali — Developer at MetaBiz Solutions" class="pos-babar" width="910" height="1088" loading="lazy">
             </div>
             <div class="team-body">
               <div class="team-head">
@@ -828,7 +831,7 @@
           <!-- 5. Mudassir Afzal (Developer) -->
           <article class="team-card reveal">
             <div class="team-photo-wrap">
-              <img src="./images/mudassir.jpeg" alt="Mudassir Afzal — Developer at MetaBiz Solutions" class="pos-mudassir" loading="lazy">
+              <img src="./images/mudassir.jpeg" alt="Mudassir Afzal — Developer at MetaBiz Solutions" class="pos-mudassir" width="460" height="460" loading="lazy">
             </div>
             <div class="team-body">
               <div class="team-head">
@@ -1149,7 +1152,7 @@
   <!-- ======================================================================
        PROJECT DETAILS MODAL
        ====================================================================== -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" inert>
     <div class="modal-dialog">
       <div class="modal-head">
         <span class="tag tag-blue" id="modalCategory">Category</span>
@@ -1175,6 +1178,6 @@
     </div>
   </div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js" defer></script>
 </body>
 </html>

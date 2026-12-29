@@ -333,6 +333,7 @@
   function setMenuOpen(open) {
     mobileNav.classList.toggle('open', open);
     mobileNav.setAttribute('aria-hidden', String(!open));
+    mobileNav.inert = !open;
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
     document.body.style.overflow = open ? 'hidden' : '';
@@ -401,12 +402,12 @@
           : '';
 
         return `
-          <article class="project-card" role="button" tabindex="0" data-project-idx="${originalIdx}" aria-label="View details for ${p.title}">
+          <article class="project-card" data-project-idx="${originalIdx}">
             <div class="project-card-top">
               <div class="project-card-icon"><i class="fas ${p.icon}"></i></div>
               <span class="project-category">${p.categoryLabel}</span>
             </div>
-            <h3>${p.title}</h3>
+            <h3><button type="button" class="project-title-btn" data-project-idx="${originalIdx}">${p.title}</button></h3>
             <p>${p.description}</p>
             <div class="service-tags">
               ${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}
@@ -421,13 +422,9 @@
       .join('');
 
     projectsGrid.querySelectorAll('.project-card').forEach((card) => {
-      const open = () => openProjectModal(projects[Number(card.dataset.projectIdx)]);
-      card.addEventListener('click', open);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          open();
-        }
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
+        openProjectModal(projects[Number(card.dataset.projectIdx)]);
       });
     });
   }
@@ -483,6 +480,7 @@
 
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
+    modal.inert = false;
     document.body.style.overflow = 'hidden';
     modalClose.focus();
   }
@@ -491,6 +489,7 @@
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
+    modal.inert = true;
     document.body.style.overflow = '';
   }
 
@@ -538,7 +537,7 @@
           <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
           <p class="review-quote">"${t.quote}"</p>
           <div class="review-author">
-            <h4>${t.name}</h4>
+            <h3>${t.name}</h3>
             <span>${t.role}</span>
           </div>
         </article>
